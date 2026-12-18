@@ -4,10 +4,10 @@
     "date":  "18/12/2026",
     "notes":  [
                   "Cập nhật 40 mẫu xe (216 ảnh màu) offline đầy đủ.",
-                  "Chỉ giữ bảng lái VIP 1, thêm nút Đổi app cho ô Maps và ô Nhạc trên máy.",
-                  "Cảnh báo tốc độ cho phép tự chọn app tùy thích trên điện thoại; tối ưu dung lượng APK gọn nhẹ (33.31 MB)."
+                  "Chỉ giữ bảng lái VIP 1, bỏ nút đổi app trên ô Maps/Nhạc.",
+                  "Port cơ chế tắt màn hình điện thoại kèm fallback độ sáng tối thiểu từ AAP-Client khi dùng màn hình ảo tin cậy; Cảnh báo tốc độ cho phép tự chọn app tùy thích."
               ],
     "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.1/VauPlayAuto_v1.1.1_VIP.apk",
-    "sha256":  "47ebd7875f64fb24730a372e12fc91184ef23713d11b8bd5be2375f0c0dfc9fa",
+    "sha256":  "6882446453d2df1d9849de337612345ab075956359908405db9c4748e7d99c5e",
     "size":  34929062
 }
