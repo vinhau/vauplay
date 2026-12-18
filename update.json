@@ -4,10 +4,10 @@
     "date":  "18/12/2026",
     "notes":  [
                   "Cập nhật 40 mẫu xe (216 ảnh màu) offline đầy đủ.",
-                  "Chỉ giữ bảng lái VauVip (bỏ VIP 1 \u0026 VIP 2), giữ nguyên chỉnh màu xe gốc 1.9.2, thêm sửa biển số khi chạm vào biển và khung đặt tên dưới biển xe.",
+                  "Giữ đủ 3 bảng lái VIP (VIP 1, VIP 2, VauVip), bộ chỉnh màu xe gốc 1.9.2, thêm sửa biển số khi chạm vào biển và khung đặt tên dưới biển xe.",
                   "Fix lỗi văng app khi xem trước màn hình xe; giữ nguyên Waze Mod (com.chisadin.linhtinh / com.waze) và Ghi log \u0026 Xuất log cục bộ."
               ],
     "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.1/VauPlayAuto_v1.1.1_VIP.apk",
-    "sha256":  "aeae459f17484b8c53b7f61e8aa32d9757e9465e4e9ac76db602fc79a055ee91",
+    "sha256":  "4b7bb4096d8073afb1a61dd4b1da957796a7f308ed6538f6152b4bd6a863e997",
     "size":  41818985
 }
