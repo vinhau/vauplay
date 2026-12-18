@@ -4,10 +4,10 @@
     "date":  "18/12/2026",
     "notes":  [
                   "Cập nhật 40 mẫu xe (216 ảnh màu) offline đầy đủ.",
-                  "Giữ 2 bảng lái VIP (VIP 1 \u0026 VIP 3), bộ chỉnh màu xe gốc 1.9.2, thêm sửa biển số khi chạm vào biển và khung đặt tên dưới biển xe.",
-                  "Tối ưu dung lượng APK gọn nhẹ (33.30 MB) nhưng đầy đủ tính năng, Waze Mod (com.chisadin.linhtinh / com.waze) và Ghi log \u0026 Xuất log cục bộ."
+                  "Chỉ giữ bảng lái VIP 1, thêm nút Đổi app cho ô Maps và ô Nhạc trên máy.",
+                  "Cảnh báo tốc độ cho phép tự chọn app tùy thích trên điện thoại; tối ưu dung lượng APK gọn nhẹ (33.31 MB)."
               ],
     "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.1/VauPlayAuto_v1.1.1_VIP.apk",
-    "sha256":  "6691336972a13dce31c3c781af0ed2a9cc13bfac3d24a3ee5d103f4b0000d564",
-    "size":  34912678
+    "sha256":  "47ebd7875f64fb24730a372e12fc91184ef23713d11b8bd5be2375f0c0dfc9fa",
+    "size":  34929062
 }
