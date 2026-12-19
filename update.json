@@ -1,13 +1,13 @@
 {
-    "version":  "1.1.1",
-    "versionCode":  10101,
-    "date":  "18/12/2026",
+    "version":  "1.1.2",
+    "versionCode":  10102,
+    "date":  "19/12/2026",
     "notes":  [
-                  "Cập nhật 40 mẫu xe (216 ảnh màu) offline đầy đủ.",
-                  "Chỉ giữ bảng lái VIP 1, bỏ nút đổi app trên ô Maps/Nhạc.",
-                  "Port cơ chế tắt màn hình điện thoại kèm fallback độ sáng tối thiểu từ AAP-Client khi dùng màn hình ảo tin cậy; Cảnh báo tốc độ cho phép tự chọn app tùy thích."
+                  "Nâng cấp nền TPlayAuto 1.9.3 lên VauPlay Auto 1.1.2.",
+                  "Khôi phục Xe của VIP 3 (★ VIP 3) từ TPlayAuto 1.9.3 cùng với Xe của VIP (★ VIP 1).",
+                  "Chế độ shell-server màn hình ảo tin cậy (Shizuku LaunchHostService / Wireless ADB / Root) + fallback độ sáng tối thiểu cho phép tắt màn hình điện thoại khi kết nối xe."
               ],
-    "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.1/VauPlayAuto_v1.1.1_VIP.apk",
-    "sha256":  "6882446453d2df1d9849de337612345ab075956359908405db9c4748e7d99c5e",
+    "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
+    "sha256":  "07d3890d5c98b84fa1df53add0570cd7e5a7ac480ef358d06abe6e388c57365f",
     "size":  34929062
 }
