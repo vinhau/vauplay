@@ -5,9 +5,9 @@
     "notes":  [
                   "Nâng cấp nền TPlayAuto 1.9.3 lên VauPlay Auto 1.1.2.",
                   "Khôi phục Xe của VIP 3 (★ VIP 3) từ TPlayAuto 1.9.3 cùng với Xe của VIP (★ VIP 1).",
-                  "Chế độ shell-server màn hình ảo tin cậy (Shizuku LaunchHostService / Wireless ADB / Root) + fallback độ sáng tối thiểu cho phép tắt màn hình điện thoại khi kết nối xe."
+                  "Cảnh báo tốc độ cho phép chọn app tùy thích ngay cả khi tắt bong bóng; Shell-Server màn hình ảo tin cậy mặc định bật tắt màn hình ĐT khi lên xe."
               ],
     "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
-    "sha256":  "07d3890d5c98b84fa1df53add0570cd7e5a7ac480ef358d06abe6e388c57365f",
+    "sha256":  "2fc6d5cd72526b5289a1b4a58b76a4b217f119b5e32b265d810b9f6be3a1be17",
     "size":  34929062
 }
