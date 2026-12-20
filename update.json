@@ -1,13 +1,11 @@
 {
-    "version":  "1.1.2",
-    "versionCode":  10102,
-    "date":  "19/12/2026",
-    "notes":  [
-                  "Nâng cấp nền TPlayAuto 1.9.3 lên VauPlay Auto 1.1.2.",
-                  "Khôi phục Xe của VIP 3 (★ VIP 3) từ TPlayAuto 1.9.3 cùng với Xe của VIP (★ VIP 1).",
-                  "Sửa lỗi tạo VirtualDisplay ở chế độ Root/Shell-Server (tự re-exec uid=2000 + ShellPackageContext) để chạy app nhúng mượt trên mọi máy."
-              ],
-    "apk":  "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
-    "sha256":  "d296e5ab0d923014fcda3e6bf1f113d77c8c58775f2f3f245feab4eb09464ad7",
-    "size":  34929062
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 10102,
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
+  "downloadUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
+  "url": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
+  "sha256": "e97c1f9a58c9f26428403d0506528e4e9d455d0fc0ffc23dd4f32c0796252237",
+  "size": 26823131,
+  "changelog": "Tối ưu giảm dung lượng xuống ~25.6 MB (-23%), tô màu xe 3D in-memory siêu mượt, hỗ trợ maps1 / Morphe YT và vá quyền Android 15 OriginOS."
 }
