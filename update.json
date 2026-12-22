@@ -1,8 +1,8 @@
 {
-  "versionCode": 10105,
-  "versionName": "1.1.5",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.5/VauPlayAuto_v1.1.5_VIP.apk",
-  "sha256": "8124ab0a6a168bb777784be6028ede074486f03cded8e2241232fbe2cb42f9ca",
+  "versionCode": 10106,
+  "versionName": "1.1.6",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.6/VauPlayAuto_v1.1.6_VIP.apk",
+  "sha256": "d7ea845ca0d8a8d9c0fa7eb562d03c8011903acbb3e806323b79fc5c5bc0c17b",
   "size": 27986616,
-  "notes": "VauPlay Auto v1.1.5 VIP: Fix triet de loi vang app khi xem truoc VIP 3, giao dien 2 cot giong anh, nut chao len/xuong xe LacViet, am thanh to ro."
+  "notes": "VauPlay Auto v1.1.6 VIP: Xoa muc 5 chon 2 khung VIP 3, fix triet de loi vang app VIP 3 (khung xe + ban do to), toi uu 2 nut chao LacViet."
 }
