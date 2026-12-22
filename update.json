@@ -1,11 +1,8 @@
 {
-  "version": "1.1.2",
+  "versionCode": 112,
   "versionName": "1.1.2",
-  "versionCode": 10102,
   "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
-  "downloadUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
-  "url": "https://github.com/vinhau/vauplay/releases/download/v1.1.2/VauPlayAuto_v1.1.2_VIP.apk",
-  "sha256": "e97c1f9a58c9f26428403d0506528e4e9d455d0fc0ffc23dd4f32c0796252237",
-  "size": 26823131,
-  "changelog": "Tối ưu giảm dung lượng xuống ~25.6 MB (-23%), tô màu xe 3D in-memory siêu mượt, hỗ trợ maps1 / Morphe YT và vá quyền Android 15 OriginOS."
+  "sha256": "684c47ed62393e487e7e52a2544316c9cda6a0239e9d82ff9f182c83c0e988e3",
+  "size": 27986616,
+  "notes": "VauPlay Auto v1.1.2 VIP: Bo o YouTube VIP 3 mo rong ban do, them 2 nut chao len/xuong xe tu LacViet, fix am luong nhac to ro nhu Android Auto."
 }
