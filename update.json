@@ -1,8 +1,8 @@
 {
-  "versionCode": 10108,
-  "versionName": "1.1.8",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.8/VauPlayAuto_v1.1.8_VIP.apk",
-  "sha256": "7a7c7f0f9db1ad347609cbc3b4a3c041c5063dcf7ec30d401cb20800be63d896",
+  "versionCode": 10109,
+  "versionName": "1.1.9",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.9/VauPlayAuto_v1.1.9_VIP.apk",
+  "sha256": "2aac29e65f6d941bf23d336014d06002c57846fb5dfd216cfa56fe29cf75ef6d",
   "size": 27986616,
-  "notes": "VauPlay Auto v1.1.8 VIP: Doi icon xuong xe sang icon cua mo (ExitToApp) tren tat ca dock, VIP 3 chi gom khung xe (34%) + 1 khung lon (66%)."
+  "notes": "VauPlay Auto v1.1.9 VIP: Icon xe mo cua custom tren tat ca dock, VIP 3 nut Doi app to ro de nhin Maps, mo rong gui toan bo am thanh len xe."
 }
