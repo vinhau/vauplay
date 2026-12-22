@@ -1,8 +1,8 @@
 {
-  "versionCode": 10110,
-  "versionName": "1.1.10",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.10/VauPlayAuto_v1.1.10_VIP.apk",
-  "sha256": "9b502d98d0b2a76ebc7e0f415a1f6cdaf2da4807293dd1d6310e06f1bfa3a107",
-  "size": 27986616,
-  "notes": "VauPlay Auto v1.1.10 VIP: Fix vang app bang lai & man hinh xe (VauPlayIcons v13), khoi phuc nut Doi VIP 3, icon xe mo cua + am thanh toan bo len xe."
+    "versionCode":  10113,
+    "versionName":  "1.1.13",
+    "apkUrl":  "https://github.com/vinhau/vauplay/releases/download/v1.1.13/VauPlayAuto_v1.1.13_VIP.apk",
+    "sha256":  "dd0dbf6d5f244ffd9b00d4dd9a6163b6e4e92009948ba763592c3bde78a27456",
+    "size":  37026363,
+    "notes":  "VauPlay Auto v1.1.13 VIP: Khoi phuc toan bo nen v1.1.1, giu lai thanh dock loi chao len xe / xuong xe (icon xe mo cua) va bang lai VIP 3 (2 khung: 1 khung xe + 1 khung lon Doi app)."
 }
