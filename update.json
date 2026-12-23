@@ -1,8 +1,8 @@
 {
-    "versionCode":  10113,
-    "versionName":  "1.1.13",
-    "apkUrl":  "https://github.com/vinhau/vauplay/releases/download/v1.1.13/VauPlayAuto_v1.1.13_VIP.apk",
-    "sha256":  "dd0dbf6d5f244ffd9b00d4dd9a6163b6e4e92009948ba763592c3bde78a27456",
-    "size":  37026363,
-    "notes":  "VauPlay Auto v1.1.13 VIP: Khoi phuc toan bo nen v1.1.1, giu lai thanh dock loi chao len xe / xuong xe (icon xe mo cua) va bang lai VIP 3 (2 khung: 1 khung xe + 1 khung lon Doi app)."
+  "versionCode": 10117,
+  "versionName": "1.1.17",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.17/VauPlayAuto_v1.1.17_VIP.apk",
+  "sha256": "5c26cb09984cd26e457d859dc7d6ceefce857544073f030b8332cc9be78491ec",
+  "size": 36985414,
+  "notes": "VauPlay Auto v1.1.17 VIP: (1) VIP 3 khung ban do/app lon (58%), khung xe gon (42%, ContentScale.Fit khong mat noc), co thanh keo doc tuy chinh ti le 28%-68% (nhan dup de dat lai mac dinh, tu luu cau hinh); (2) Nut An/Hien dock thu gon thanh dock nhuong them chieu cao (+22%) cho ban do va xe; (3) Giu nguyen bu am luong xe hoi (Tat / +3 dB / +6 dB), 6 ban va tu TPlayAuto 2.0.7, va loi chao len/xuong xe tren tat ca thanh dock."
 }
