@@ -1,8 +1,8 @@
 {
-  "versionCode": 10123,
-  "versionName": "1.1.23",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.23/VauPlayAuto_v1.1.23_VIP.apk",
-  "sha256": "c64bb30856aa994540579d77ff660b02426980ffe466d658f5ca046da9b84be6",
+  "versionCode": 10125,
+  "versionName": "1.1.25",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.25/VauPlayAuto_v1.1.25_VIP.apk",
+  "sha256": "0bdc9783bfb187acfb4bb65b59210481995fd65f98dc4066e3efe56eeac4c428",
   "size": 36985414,
-  "notes": "VauPlay Auto v1.1.23 VIP: (1) An thanh ngay thang nam & pin/wifi (DesktopStatusBar) trong man chia hinh de khung app hien full chieu cao; (2) Bo YouTube PiP khoi khung ban do va khoi app; (3) Khoi phuc nguyen ban phan ket noi Android Auto khong day tu v1.1.1; (4) Khung ban do VIP 3 ho tro cham 2 ngon tay thu nho/phong to (1.0x - 3.0x) va keo di chuyen muot, 1 ngon tay van thao tac ban do binh thuong; (5) Fix thanh dock VIP 3 vuot len/xuong on dinh tren Android 15 (dat mep tren dock khi hien + systemGestureExclusionRects)."
+  "notes": "VauPlay Auto v1.1.25 VIP: (1) Bo badge P 0 km/h (FloatingSpeedBadge) trong khung chia man; (2) Them nut Quay lai (Back) tren thanh dock VIP 3; (3) Thanh an/hien dock vuot len/xuong ap dung dong bo cho toan bo app (VIP 3, VIP 1, Compact, Split-Screen); (4) Doi nut phong to [⤢] sang ben trai nut [⇄ Doi app] trong VIP 3; (5) Giu nguyen phan ket noi Android Auto v1.1.1, zoom/pan 2 ngon tay VIP 3, an DesktopStatusBar."
 }
