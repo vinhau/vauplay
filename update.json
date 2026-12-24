@@ -1,8 +1,8 @@
 {
-  "versionCode": 10120,
-  "versionName": "1.1.20",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.20/VauPlayAuto_v1.1.20_VIP.apk",
-  "sha256": "4b08dc795376380cd5282101afc7f02f4471636ca90c6c390167eac5579a2690",
-  "size": 37001798,
-  "notes": "VauPlay Auto v1.1.20 VIP: (1) Khoi phuc man hinh ngang mac dinh (Car trai / Map phai, ti le 0.42/0.58, double-tap reset); (2) Bo nut bam nhanh & chu o thanh dock — chi vuot len hien / vuot xuong an bang vach nam noi gon nhe o day man hinh, nhuong full chieu cao cho khung Xe va Ban do; (3) Bo nut mui ten phong to cua khung Xe, giu nut phong to/thu nho full man hinh cua khung Ban do (trong suot full-bleed); (4) YouTube PiP mo truc tiep qua app YouTube that (khong WebView), ho tro noi xuyen tab/app qua WindowManager overlay khi da cap quyen va ADB/Shizuku bridge, hoac thu nho PiP he thong tu app YouTube khi chuyen ve VauPlay; (5) Giu nguyen fix chia doi 2/3 o, bu am luong xe hoi (+3/+6 dB), 6 ban va TPlayAuto 2.0.7 va thanh dock chao len/xuong xe."
+  "versionCode": 10123,
+  "versionName": "1.1.23",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.23/VauPlayAuto_v1.1.23_VIP.apk",
+  "sha256": "c64bb30856aa994540579d77ff660b02426980ffe466d658f5ca046da9b84be6",
+  "size": 36985414,
+  "notes": "VauPlay Auto v1.1.23 VIP: (1) An thanh ngay thang nam & pin/wifi (DesktopStatusBar) trong man chia hinh de khung app hien full chieu cao; (2) Bo YouTube PiP khoi khung ban do va khoi app; (3) Khoi phuc nguyen ban phan ket noi Android Auto khong day tu v1.1.1; (4) Khung ban do VIP 3 ho tro cham 2 ngon tay thu nho/phong to (1.0x - 3.0x) va keo di chuyen muot, 1 ngon tay van thao tac ban do binh thuong; (5) Fix thanh dock VIP 3 vuot len/xuong on dinh tren Android 15 (dat mep tren dock khi hien + systemGestureExclusionRects)."
 }
