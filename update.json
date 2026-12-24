@@ -1,8 +1,8 @@
 {
-  "versionCode": 10117,
-  "versionName": "1.1.17",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.17/VauPlayAuto_v1.1.17_VIP.apk",
-  "sha256": "5c26cb09984cd26e457d859dc7d6ceefce857544073f030b8332cc9be78491ec",
-  "size": 36985414,
-  "notes": "VauPlay Auto v1.1.17 VIP: (1) VIP 3 khung ban do/app lon (58%), khung xe gon (42%, ContentScale.Fit khong mat noc), co thanh keo doc tuy chinh ti le 28%-68% (nhan dup de dat lai mac dinh, tu luu cau hinh); (2) Nut An/Hien dock thu gon thanh dock nhuong them chieu cao (+22%) cho ban do va xe; (3) Giu nguyen bu am luong xe hoi (Tat / +3 dB / +6 dB), 6 ban va tu TPlayAuto 2.0.7, va loi chao len/xuong xe tren tat ca thanh dock."
+  "versionCode": 10120,
+  "versionName": "1.1.20",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.20/VauPlayAuto_v1.1.20_VIP.apk",
+  "sha256": "4b08dc795376380cd5282101afc7f02f4471636ca90c6c390167eac5579a2690",
+  "size": 37001798,
+  "notes": "VauPlay Auto v1.1.20 VIP: (1) Khoi phuc man hinh ngang mac dinh (Car trai / Map phai, ti le 0.42/0.58, double-tap reset); (2) Bo nut bam nhanh & chu o thanh dock — chi vuot len hien / vuot xuong an bang vach nam noi gon nhe o day man hinh, nhuong full chieu cao cho khung Xe va Ban do; (3) Bo nut mui ten phong to cua khung Xe, giu nut phong to/thu nho full man hinh cua khung Ban do (trong suot full-bleed); (4) YouTube PiP mo truc tiep qua app YouTube that (khong WebView), ho tro noi xuyen tab/app qua WindowManager overlay khi da cap quyen va ADB/Shizuku bridge, hoac thu nho PiP he thong tu app YouTube khi chuyen ve VauPlay; (5) Giu nguyen fix chia doi 2/3 o, bu am luong xe hoi (+3/+6 dB), 6 ban va TPlayAuto 2.0.7 va thanh dock chao len/xuong xe."
 }
