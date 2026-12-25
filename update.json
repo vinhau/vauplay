@@ -1,8 +1,8 @@
 {
-  "versionCode": 10127,
-  "versionName": "1.1.27",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.27/VauPlayAuto_v1.1.27_VIP.apk",
-  "sha256": "ce9dd7edebdf2e252e2ba10f01fd983d6466219437652d151cf719b35b1ccb0b",
+  "versionCode": 10128,
+  "versionName": "1.1.28",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.28/VauPlayAuto_v1.1.28_VIP.apk",
+  "sha256": "550e0ee7bbbe602c90679093ea8ba9d32c5aa6f112b2aad75db468f4fdbc2f10",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.27 VIP: (1) Gop nut [⤢ Phong to/Thu gon] va [⇄ Doi app] vao chung menu ... o giua tren khung ban do VIP 3 cung chinh thu phong DPI (- / % / + / Reset); (2) Nut Quay lai (←) tren thanh dock VIP 3 gui phim Back truc tiep vao app dang chay trong khung ban do; (3) Them icon Loa tren thanh dock mo thanh chinh am luong & bu am xe (0/+3/+6 dB); (4) Thanh an/hien dock ho tro bam nhanh lan vuot len/xuong tren toan bo app; (5) YouTube PiP keo di chuyen full man hinh xuyen khung va Launcher; (6) Giu nguyen ket noi Android Auto v1.1.1 va an P 0 km/h + DesktopStatusBar trong khung chia man."
+  "notes": "VauPlay Auto v1.1.28 VIP: (1) Fix tang/giam am thanh tren xe (scale PCM media/guidance theo % am luong + bu am 0/+3/+6 dB) va chan cham xuyen xuong app ben duoi thanh am luong; (2) Phong to nhe thanh dock Launcher; (3) Icon chao len/xuong xe man chia hinh kich thuoc bang cac icon dock; (4) Dua thanh ... ra ngoai phia tren khung ban do VIP 3; (5) Fix YouTube PiP keo tu do toan man hinh, xuyen khung & Launcher."
 }
