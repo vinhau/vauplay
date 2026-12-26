@@ -1,8 +1,8 @@
 {
-  "versionCode": 10133,
-  "versionName": "1.1.33",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.33/VauPlayAuto_v1.1.33_VIP.apk",
-  "sha256": "3fa0d5b32319ebd918434e8384e28795a69d73d6bd5e4e99b77e9b6a23ab9314",
+  "versionCode": 10134,
+  "versionName": "1.1.34",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.34/VauPlayAuto_v1.1.34_VIP.apk",
+  "sha256": "746cce6bd99404b8e75c817cbe022d46a8405ceb6b6ec25fcfe985821616d3ab",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.33 VIP: (1) Fix crash (VerifyError) khi bam nut Tro ly giong noi; (2) Khoi phuc va can chinh dock man chia hinh (DesktopDockKt/DockLook) de hien day du nut Nghe goi & Tro ly giong noi; (3) Fix vuot an/hien dock tren bang lai Ban do, them nut Nghe goi, Tro ly giong noi, Chao len/xuong xe; (4) Ho tro lenh giong noi tim nhac & mo YouTube Morphe."
+  "notes": "VauPlay Auto v1.1.34 VIP: (1) Fix nut Tro ly giong noi tren bang lai Ban do bam nham vao man chia (doi Lambda21 -> Lambda26 assistant()); (2) Them nut Tang am (VolumeUp) vao dock bang lai Ban do mo thanh SeekBar am luong noi + 0dB/+3/+6dB."
 }
