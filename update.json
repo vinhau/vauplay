@@ -1,8 +1,8 @@
 {
-  "versionCode": 10134,
-  "versionName": "1.1.34",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.34/VauPlayAuto_v1.1.34_VIP.apk",
-  "sha256": "746cce6bd99404b8e75c817cbe022d46a8405ceb6b6ec25fcfe985821616d3ab",
+  "versionCode": 10135,
+  "versionName": "1.1.35",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.35/VauPlayAuto_v1.1.35_VIP.apk",
+  "sha256": "36e70efe405e178e4ee9126dab8355ab9578b76020666fd1c8734c0baf38d4ad",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.34 VIP: (1) Fix nut Tro ly giong noi tren bang lai Ban do bam nham vao man chia (doi Lambda21 -> Lambda26 assistant()); (2) Them nut Tang am (VolumeUp) vao dock bang lai Ban do mo thanh SeekBar am luong noi + 0dB/+3/+6dB."
+  "notes": "VauPlay Auto v1.1.35 VIP: (1) Fix loi vang app khi bam Doi app / Change tren SplitScreen va Bang lai (sua VoiceCommandParser.<clinit> thieu phan tu mang aliases); (2) Khi ket noi Android Auto mac dinh mo Launcher Bang lai (CarScreen$Dashboard) thay vi tu nhay sang SplitScreen; (3) Fix loi giao dien bi vang (amber tint + icon monochrome) khi bat che do Ban dem (doi NightThemeKt & CarAccentKt sang BLUE, tat tintIcons)."
 }
