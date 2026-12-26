@@ -1,8 +1,8 @@
 {
-  "versionCode": 10128,
-  "versionName": "1.1.28",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.28/VauPlayAuto_v1.1.28_VIP.apk",
-  "sha256": "550e0ee7bbbe602c90679093ea8ba9d32c5aa6f112b2aad75db468f4fdbc2f10",
+  "versionCode": 10131,
+  "versionName": "1.1.31",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.31/VauPlayAuto_v1.1.31_VIP.apk",
+  "sha256": "809b94141dc40ceb962b760afe8e36bed7d99f009b672a884cdc0ab6ff5c5ecd",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.28 VIP: (1) Fix tang/giam am thanh tren xe (scale PCM media/guidance theo % am luong + bu am 0/+3/+6 dB) va chan cham xuyen xuong app ben duoi thanh am luong; (2) Phong to nhe thanh dock Launcher; (3) Icon chao len/xuong xe man chia hinh kich thuoc bang cac icon dock; (4) Dua thanh ... ra ngoai phia tren khung ban do VIP 3; (5) Fix YouTube PiP keo tu do toan man hinh, xuyen khung & Launcher."
+  "notes": "VauPlay Auto v1.1.31 VIP: (1) Xoa bo VIP 1, giu VIP 3 va khoi phuc bang lai Ban do (MAP_HUD) co nut Apps mo Launcher/YouTube; (2) Thanh ... khung ban do VIP 3 kieu pill den vien manh nam trong khung ban do va chan bam xuyen; (3) Thanh am luong dung SeekBar noi chan bam xuyen; (4) Bo vuot 2 ngon am luong, bo YouTube PiP, bo icon dan duong dock; (5) Dock VIP 3 doi nut Quay lai va Am luong sang ben phai."
 }
