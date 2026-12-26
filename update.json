@@ -1,8 +1,8 @@
 {
-  "versionCode": 10131,
-  "versionName": "1.1.31",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.31/VauPlayAuto_v1.1.31_VIP.apk",
-  "sha256": "809b94141dc40ceb962b760afe8e36bed7d99f009b672a884cdc0ab6ff5c5ecd",
+  "versionCode": 10133,
+  "versionName": "1.1.33",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.33/VauPlayAuto_v1.1.33_VIP.apk",
+  "sha256": "3fa0d5b32319ebd918434e8384e28795a69d73d6bd5e4e99b77e9b6a23ab9314",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.31 VIP: (1) Xoa bo VIP 1, giu VIP 3 va khoi phuc bang lai Ban do (MAP_HUD) co nut Apps mo Launcher/YouTube; (2) Thanh ... khung ban do VIP 3 kieu pill den vien manh nam trong khung ban do va chan bam xuyen; (3) Thanh am luong dung SeekBar noi chan bam xuyen; (4) Bo vuot 2 ngon am luong, bo YouTube PiP, bo icon dan duong dock; (5) Dock VIP 3 doi nut Quay lai va Am luong sang ben phai."
+  "notes": "VauPlay Auto v1.1.33 VIP: (1) Fix crash (VerifyError) khi bam nut Tro ly giong noi; (2) Khoi phuc va can chinh dock man chia hinh (DesktopDockKt/DockLook) de hien day du nut Nghe goi & Tro ly giong noi; (3) Fix vuot an/hien dock tren bang lai Ban do, them nut Nghe goi, Tro ly giong noi, Chao len/xuong xe; (4) Ho tro lenh giong noi tim nhac & mo YouTube Morphe."
 }
