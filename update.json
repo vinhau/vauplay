@@ -1,8 +1,8 @@
 {
-  "versionCode": 10135,
-  "versionName": "1.1.35",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.35/VauPlayAuto_v1.1.35_VIP.apk",
-  "sha256": "36e70efe405e178e4ee9126dab8355ab9578b76020666fd1c8734c0baf38d4ad",
+  "versionCode": 10136,
+  "versionName": "1.1.36",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.36/VauPlayAuto_v1.1.36_VIP.apk",
+  "sha256": "7b780d1c065b5a37677189dc848c9684430e1ad31b1aa18ec5faaf51cc760065",
   "size": 37001798,
-  "notes": "VauPlay Auto v1.1.35 VIP: (1) Fix loi vang app khi bam Doi app / Change tren SplitScreen va Bang lai (sua VoiceCommandParser.<clinit> thieu phan tu mang aliases); (2) Khi ket noi Android Auto mac dinh mo Launcher Bang lai (CarScreen$Dashboard) thay vi tu nhay sang SplitScreen; (3) Fix loi giao dien bi vang (amber tint + icon monochrome) khi bat che do Ban dem (doi NightThemeKt & CarAccentKt sang BLUE, tat tintIcons)."
+  "notes": "VauPlay Auto v1.1.36 VIP: (1) Fix triet de loi thanh am luong noi bi bam xuyen xuong app/nen ben duoi (them bounds-aware PointerEventPass.Initial ScrimBox + VolumeBarFinalBlocker PointerEventPass.Final + guard AppSurface$3$1$1); (2) Cho phep mo YouTube (YouTube / ReVanced / RVX / Morphe) truc tiep ngay trong giao dien Launcher Bang lai ban do (MAP_HUD) tu ca danh sach Apps lan thanh chon nhanh Palette."
 }
