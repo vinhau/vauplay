@@ -1,8 +1,8 @@
 {
-  "versionCode": 10201,
-  "versionName": "1.2.1",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.2.1/VauPlayAuto_v1.2.1_VIP.apk",
-  "sha256": "63bf3d25699090b677980f0d2080a7cb9b489125fc3586c50b175aa4111c958a",
-  "size": 36788806,
-  "notes": "VauPlay Auto v1.2.1 VIP: (1) Keo dai thanh dock nhac (MAP_HUD weight 1.55f va Vau 104dp) de hien thi day du ten bai hat va nut dieu khien; (2) Cat bo doan cuoi co tieng bip/bass gay re loa trong file am thanh chao len xe (assets/passenger_greeting.mp3 -> 28.0s); (3) Doi ten VIP 3 thanh Vau va tinh gon muc 5 bang lai Vau chi con 1 khung mo ung dung mac dinh Waze."
+  "versionCode": 10202,
+  "versionName": "1.2.2",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.2.2/VauPlayAuto_v1.2.2_VIP.apk",
+  "sha256": "72577648441636376b56f7a62ff2c3530b12d4b35032b51eb137411065e90411",
+  "size": 36813382,
+  "notes": "VauPlay Auto v1.2.2 VIP: (1) Chinh file am thanh chao len xe (assets/passenger_greeting.mp3) thanh dung 29 giay (1110 frames, bo tieng bip/bass cuoi file); (2) Thu nho thanh bien so xe (22dp cao, co VN 18dp, chu 10sp) de hien thi day du bien so ngay ca khi keo thu hep khung xe trong bang lai Vau."
 }
