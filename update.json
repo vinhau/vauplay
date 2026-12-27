@@ -1,8 +1,8 @@
 {
-  "versionCode": 10136,
-  "versionName": "1.1.36",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.36/VauPlayAuto_v1.1.36_VIP.apk",
-  "sha256": "7b780d1c065b5a37677189dc848c9684430e1ad31b1aa18ec5faaf51cc760065",
-  "size": 37001798,
-  "notes": "VauPlay Auto v1.1.36 VIP: (1) Fix triet de loi thanh am luong noi bi bam xuyen xuong app/nen ben duoi (them bounds-aware PointerEventPass.Initial ScrimBox + VolumeBarFinalBlocker PointerEventPass.Final + guard AppSurface$3$1$1); (2) Cho phep mo YouTube (YouTube / ReVanced / RVX / Morphe) truc tiep ngay trong giao dien Launcher Bang lai ban do (MAP_HUD) tu ca danh sach Apps lan thanh chon nhanh Palette."
+  "versionCode": 10137,
+  "versionName": "1.1.37",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.37/VauPlayAuto_v1.1.37_VIP.apk",
+  "sha256": "cbc105ad6e1591aa19fd9521aac76342b99966b756f4b882f228ad7649ce10ce",
+  "size": 36866630,
+  "notes": "VauPlay Auto v1.1.37 VIP: (1) Ho tro mo Ban do (slot 0) kem cua so YouTube / YT Morphe / ReVanced (slot 5) chay song song ngay trong giao dien Launcher Bang lai ban do (MAP_HUD); (2) Them thanh dieu khien mini cho khung YouTube voi nut phong to/thu nho va nut dong nhanh ma khong mat ban do."
 }
