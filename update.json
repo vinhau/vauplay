@@ -1,8 +1,8 @@
 {
-  "versionCode": 10139,
-  "versionName": "1.1.39",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.1.39/VauPlayAuto_v1.1.39_VIP.apk",
-  "sha256": "d78afb1bb3188bd6ce2afba86eda44f6cbb2f00e799ad4162fb3e36b4b6e620f",
-  "size": 36870726,
-  "notes": "VauPlay Auto v1.1.39 VIP: (1) Bo thanh music (NowPlaying) tren TopBar cua Bang lai ban do (MAP_HUD) va dua dong ho ra giua; (2) Tro ly giong noi mac dinh tim duong bang Waze (uu tien com.chisadin.linhtinh, tiep theo com.waze, fallback Google Maps) va tim nhac bang YouTube Morphe (app.morphe.android.youtube, fallback YouTube)."
+  "versionCode": 10200,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.2.0/VauPlayAuto_v1.2.0_VIP.apk",
+  "sha256": "7447409a919875888a9ff2744936ee49c6fabf9648d0aef784873b17ed999ee2",
+  "size": 36887110,
+  "notes": "VauPlay Auto v1.2.0 VIP: (1) Bo thanh dock o giua cua Bang lai ban do (MAP_HUD) va dua thanh dock chuc nang ben phai ra giua voi kich thuoc phong to vua phai (36dp); (2) Fix triet de loi vang app khi bam nut Am thanh (bieu tuong Loa mau xanh) tren dock bang cach khoi phuc 4 lop VauPlayVolume*Blocker* bi xoa o ban truoc va fix VerifyError; (3) Bo sung kich hoat tro ly giong noi khong can cham tay qua khau lenh 'Hi Vau', 'Hey Vau', 'Oke Vau' (ho tro ra lenh noi tiep ngay sau khau lenh)."
 }
