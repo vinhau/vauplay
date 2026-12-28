@@ -1,8 +1,8 @@
 {
-  "versionCode": 10304,
-  "versionName": "1.3.4",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.3.4/VauPlayAuto_v1.3.4_VIP.apk",
-  "sha256": "ed94cd48c5264f1c1bab364b38f162982f930f75ed11e581d0740cb6fd8fcfa6",
-  "size": 36829766,
-  "notes": "VauPlay Auto v1.3.4 VIP:\n- Bo co SHOULD_SHOW_SYSTEM_DECORATIONS (0x1e4b -> 0x1c4b) trong VirtualDisplay de loai bo thanh 3 nut (≡ / ⌂ / ↩) ben trong khung khi mo app.\n- Doi chinh sach IME cua VirtualDisplay tu local(0) sang fallback-display(1) de hien ban phim ao day du khi bam o nhap chu trong app.\n- Tat tu khoi dong lang nghe nen VauPlayWakeWord trong CarRuntime.start() de tro ly giong noi khong bao gio tu bat (nut Mic/vo-lang van dung binh thuong)."
+  "versionCode": 10305,
+  "versionName": "1.3.5",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.3.5/VauPlayAuto_v1.3.5_VIP.apk",
+  "sha256": "9bb555506dd3e717f459b19e116a9d634ca1c3f3eaf2ebff443db796ead4443b",
+  "size": 36813382,
+  "notes": "VauPlay Auto v1.3.5 VIP:\n- Doi nut Apps 9 cham tren dock bang lai Ban do (MAP_HUD) thanh nut Quay lai (←, goi VauPlayVip3State.backAction()).\n- Tang kich thuoc nut dock ben bang lai Ban do (PodActionTile): o nut 34dp -> 40dp, icon 20dp -> 24dp."
 }
