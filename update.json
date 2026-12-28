@@ -1,8 +1,8 @@
 {
-  "versionCode": 10202,
-  "versionName": "1.2.2",
-  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.2.2/VauPlayAuto_v1.2.2_VIP.apk",
-  "sha256": "72577648441636376b56f7a62ff2c3530b12d4b35032b51eb137411065e90411",
+  "versionCode": 10302,
+  "versionName": "1.3.2",
+  "apkUrl": "https://github.com/vinhau/vauplay/releases/download/v1.3.2/VauPlayAuto_v1.3.2_VIP.apk",
+  "sha256": "3f23b5568c908034ef84c58dcd9cffd4cb66d46c200b02fabc56e62519db9408",
   "size": 36813382,
-  "notes": "VauPlay Auto v1.2.2 VIP: (1) Chinh file am thanh chao len xe (assets/passenger_greeting.mp3) thanh dung 29 giay (1110 frames, bo tieng bip/bass cuoi file); (2) Thu nho thanh bien so xe (22dp cao, co VN 18dp, chu 10sp) de hien thi day du bien so ngay ca khi keo thu hep khung xe trong bang lai Vau."
+  "notes": "VauPlay Auto v1.3.2 VIP:\n- Fix loi chon giao dien bang lai (MAP_HUD) bam trung thanh an/hien dock bi vang app (QuickControlPopover actions null).\n- Bo nut Apps 9 cham khoi dock bang lai Vau, khoi phuc chieu rong thanh Am nhac (104dp) va dong ho gon 1 dong; giu nut Apps 9 cham o bang lai Ban do.\n- Them tro ly giong noi Oke Google / Ok Google / O ke Google / Okay Google / Ok Gu Go.\n- Ke thua nang cap loi tu v1.3.0 - v1.3.1: bo TPlay Lite va ghi/gui log GitHub, an toan chuyen app, tim ban do Waze bang giong noi, VirtualDisplay + adjustResize cho ban phim ao."
 }
