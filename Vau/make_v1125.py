@@ -1,0 +1,1856 @@
+﻿import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import zipfile
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SRC_APK = os.path.join(BASE_DIR, "dist", "VauPlayAuto_v1.1.17_VIP.apk")
+V111_APK = os.path.join(BASE_DIR, "dist", "VauPlayAuto_v1.1.1_VIP.apk")
+OUT_APK = os.path.join(BASE_DIR, "dist", "VauPlayAuto_v1.1.25_VIP.apk")
+WORK_DIR = os.path.join(BASE_DIR, "build_v1125_run")
+MODS_V111_SRC = os.path.join(BASE_DIR, "java_mods_v111")
+STUBS_SRC = os.path.join(BASE_DIR, "java_stubs")
+KEYSTORE = os.path.join(BASE_DIR, "vauplay_release.jks")
+KEY_ALIAS = "vauplay_key"
+KEY_PASS = os.environ.get("VAUPLAY_KEY_PASS", "")
+
+OLD_VER_NAME = "1.1.17"
+OLD_VER_CODE_HEX = "0x2785"
+NEW_VER_NAME = "1.1.25"
+NEW_VER_CODE = 10125
+NEW_VER_CODE_HEX = hex(NEW_VER_CODE)
+
+APKTOOL_CMD = r"C:\Users\Admin\scoop\shims\apktool.cmd"
+JAVAC_EXE = r"C:\Program Files\Java\jdk-27.0.1.1\bin\javac.exe"
+JAVA_EXE = r"C:\Program Files\Java\jdk-27.0.1.1\bin\java.exe"
+D8_BAT = r"C:\Users\Admin\AppData\Local\Android\Sdk\build-tools\36.0.0\d8.bat"
+BAKSMALI_JAR = r"C:\Users\Admin\.gemini\antigravity\scratch\tools\baksmali.jar"
+SMALI_JAR = r"C:\Users\Admin\.gemini\antigravity\scratch\tools\smali.jar"
+DEXDUMP_EXE = r"C:\Users\Admin\AppData\Local\Android\Sdk\build-tools\36.0.0\dexdump.exe"
+ZIPALIGN_EXE = r"C:\Users\Admin\AppData\Local\Android\Sdk\build-tools\36.0.0\zipalign.exe"
+APKSIGNER_BAT = r"C:\Users\Admin\AppData\Local\Android\Sdk\build-tools\36.0.0\apksigner.bat"
+AAPT2_EXE = r"C:\Users\Admin\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe"
+ANDROID_JAR = r"C:\Users\Admin\AppData\Local\Android\Sdk\platforms\android-36\android.jar"
+
+ZOOM_LAYER_SMALI = """.class public final Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;
+.super Ljava/lang/Object;
+.source "VauPlayVip3ZoomLayer.kt"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Landroidx/compose/ui/graphics/GraphicsLayerScope;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    new-instance v0, Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;
+
+    invoke-direct {v0}, Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;-><init>()V
+
+    sput-object v0, Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;->INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    check-cast p1, Landroidx/compose/ui/graphics/GraphicsLayerScope;
+
+    invoke-virtual {p0, p1}, Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;->invoke(Landroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invoke(Landroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
+    .registers 4
+
+    invoke-interface {p1}, Landroidx/compose/ui/graphics/GraphicsLayerScope;->getSize-NH-jbRc()J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->updateMapSize(J)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getMapScale()F
+
+    move-result p0
+
+    invoke-interface {p1, p0}, Landroidx/compose/ui/graphics/GraphicsLayerScope;->setScaleX(F)V
+
+    invoke-interface {p1, p0}, Landroidx/compose/ui/graphics/GraphicsLayerScope;->setScaleY(F)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getMapPanX()F
+
+    move-result p0
+
+    invoke-interface {p1, p0}, Landroidx/compose/ui/graphics/GraphicsLayerScope;->setTranslationX(F)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getMapPanY()F
+
+    move-result p0
+
+    invoke-interface {p1, p0}, Landroidx/compose/ui/graphics/GraphicsLayerScope;->setTranslationY(F)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+.end method
+"""
+
+PINCH_HANDLER_SMALI = """.class public final Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;
+.super Ljava/lang/Object;
+.source "VauPlayVip3PinchHandler.kt"
+
+# interfaces
+.implements Landroidx/compose/ui/input/pointer/PointerInputEventHandler;
+
+
+# static fields
+.field public static final INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    new-instance v0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;
+
+    invoke-direct {v0}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;-><init>()V
+
+    sput-object v0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;->INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Landroidx/compose/ui/input/pointer/PointerInputScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/compose/ui/input/pointer/PointerInputScope;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    new-instance p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;-><init>(Lkotlin/coroutines/Continuation;)V
+
+    check-cast p0, Lkotlin/jvm/functions/Function2;
+
+    invoke-interface {p1, p0, p2}, Landroidx/compose/ui/input/pointer/PointerInputScope;->awaitPointerEventScope(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p0, p1, :cond_13
+
+    return-object p0
+
+    :cond_13
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+.end method
+"""
+
+PINCH_HANDLER_1_SMALI = """.class final Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;
+.super Lkotlin/coroutines/jvm/internal/RestrictedSuspendLambda;
+.source "VauPlayVip3PinchHandler.kt"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;->invoke(Landroidx/compose/ui/input/pointer/PointerInputScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/coroutines/jvm/internal/RestrictedSuspendLambda;",
+        "Lkotlin/jvm/functions/Function2<",
+        "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;",
+        "Lkotlin/coroutines/Continuation<",
+        "-",
+        "Lkotlin/Unit;",
+        ">;",
+        "Ljava/lang/Object;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field private synthetic L$0:Ljava/lang/Object;
+
+.field label:I
+
+
+# direct methods
+.method constructor <init>(Lkotlin/coroutines/Continuation;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;",
+            ">;)V"
+        }
+    .end annotation
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, v0, p1}, Lkotlin/coroutines/jvm/internal/RestrictedSuspendLambda;-><init>(ILkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "Lkotlin/coroutines/Continuation<",
+            "*>;)",
+            "Lkotlin/coroutines/Continuation<",
+            "Lkotlin/Unit;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;
+
+    invoke-direct {p0, p2}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;-><init>(Lkotlin/coroutines/Continuation;)V
+
+    iput-object p1, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->L$0:Ljava/lang/Object;
+
+    check-cast p0, Lkotlin/coroutines/Continuation;
+
+    return-object p0
+.end method
+
+.method public final invoke(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    invoke-virtual {p0, p1, p2}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+
+    move-result-object p0
+
+    check-cast p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    invoke-virtual {p0, p1}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 3
+
+    check-cast p1, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;
+
+    check-cast p2, Lkotlin/coroutines/Continuation;
+
+    invoke-virtual {p0, p1, p2}, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->invoke(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 11
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object v0
+
+    iget v1, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->label:I
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_18
+
+    if-ne v1, v2, :cond_10
+
+    iget-object v1, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->L$0:Ljava/lang/Object;
+
+    check-cast v1, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;
+
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    goto :goto_2c
+
+    :cond_10
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_18
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    iget-object p1, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->L$0:Ljava/lang/Object;
+
+    move-object v1, p1
+
+    check-cast v1, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;
+
+    :goto_1f
+    sget-object p1, Landroidx/compose/ui/input/pointer/PointerEventPass;->Initial:Landroidx/compose/ui/input/pointer/PointerEventPass;
+
+    iput-object v1, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->L$0:Ljava/lang/Object;
+
+    iput v2, p0, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler$1;->label:I
+
+    invoke-interface {v1, p1, p0}, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;->awaitPointerEvent(Landroidx/compose/ui/input/pointer/PointerEventPass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p1, v0, :cond_2c
+
+    return-object v0
+
+    :cond_2c
+    :goto_2c
+    check-cast p1, Landroidx/compose/ui/input/pointer/PointerEvent;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/input/pointer/PointerEvent;->getChanges()Ljava/util/List;
+
+    move-result-object p1
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    :goto_39
+    if-ge v6, v5, :cond_52
+
+    invoke-interface {p1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    invoke-virtual {v7}, Landroidx/compose/ui/input/pointer/PointerInputChange;->getPressed()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_4f
+
+    if-nez v3, :cond_4b
+
+    move-object v3, v7
+
+    goto :goto_4f
+
+    :cond_4b
+    if-nez v4, :cond_4f
+
+    move-object v4, v7
+
+    goto :goto_52
+
+    :cond_4f
+    :goto_4f
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_39
+
+    :cond_52
+    :goto_52
+    if-eqz v3, :cond_6a
+
+    if-eqz v4, :cond_6a
+
+    invoke-virtual {v3}, Landroidx/compose/ui/input/pointer/PointerInputChange;->getPosition-F1C5BW0()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4}, Landroidx/compose/ui/input/pointer/PointerInputChange;->getPosition-F1C5BW0()J
+
+    move-result-wide v7
+
+    invoke-static {v5, v6, v7, v8}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->handlePinch(JJ)V
+
+    invoke-virtual {v3}, Landroidx/compose/ui/input/pointer/PointerInputChange;->consume()V
+
+    invoke-virtual {v4}, Landroidx/compose/ui/input/pointer/PointerInputChange;->consume()V
+
+    goto :goto_1f
+
+    :cond_6a
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->endPinch()V
+
+    goto :goto_1f
+.end method
+"""
+
+
+def run_step(cmd: list[str], label: str) -> subprocess.CompletedProcess:
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        print(f"[!] {label} FAILED ({res.returncode}):")
+        if res.stdout:
+            print("STDOUT:\n", res.stdout)
+        if res.stderr:
+            print("STDERR:\n", res.stderr)
+        sys.exit(1)
+    return res
+
+
+def replace_once(text: str, target: str, replacement: str, label: str) -> str:
+    cnt = text.count(target)
+    if cnt != 1:
+        raise RuntimeError(f"[{label}] Expected 1 match, found {cnt}")
+    return text.replace(target, replacement, 1)
+
+
+def compile_helpers(smali4_dir: str) -> None:
+    stubs_cls = os.path.join(WORK_DIR, "stubs_cls")
+    mods_cls = os.path.join(WORK_DIR, "mods_cls")
+    mods_dex = os.path.join(WORK_DIR, "mods_dex")
+    mods_smali = os.path.join(WORK_DIR, "mods_smali")
+    for d in (stubs_cls, mods_cls, mods_dex, mods_smali):
+        os.makedirs(d, exist_ok=True)
+
+    stub_files = [
+        os.path.join(STUBS_SRC, "androidx", "compose", "runtime", "MutableState.java"),
+        os.path.join(STUBS_SRC, "androidx", "compose", "runtime", "SnapshotMutationPolicy.java"),
+        os.path.join(STUBS_SRC, "androidx", "compose", "runtime", "SnapshotStateKt.java"),
+        os.path.join(STUBS_SRC, "kotlin", "Unit.java"),
+        os.path.join(STUBS_SRC, "kotlin", "jvm", "functions", "Function0.java"),
+        os.path.join(STUBS_SRC, "kotlin", "jvm", "functions", "Function1.java"),
+    ]
+    run_step([JAVAC_EXE, "--release", "17", "-encoding", "UTF-8", "-cp", ANDROID_JAR, "-d", stubs_cls, *stub_files], "javac stubs")
+
+    mod_files = [
+        os.path.join(MODS_V111_SRC, "net", "prototux", "aare", "vauplay", "VauPlayVip3State.java"),
+        os.path.join(MODS_V111_SRC, "net", "prototux", "aare", "vauplay", "VauPlayVip3DividerView.java"),
+        os.path.join(MODS_V111_SRC, "net", "prototux", "aare", "vauplay", "VauPlayVip3DockPillView.java"),
+        os.path.join(MODS_V111_SRC, "net", "prototux", "aare", "vauplay", "VauPlayVip3MapBarView.java"),
+    ]
+    cp = ANDROID_JAR + os.pathsep + stubs_cls
+    run_step([JAVAC_EXE, "--release", "17", "-encoding", "UTF-8", "-cp", cp, "-d", mods_cls, *mod_files], "javac VIP3 helpers")
+
+    cls_files = [os.path.join(r, f) for r, _, fs in os.walk(mods_cls) for f in fs if f.endswith(".class")]
+    run_step([D8_BAT, "--min-api", "26", "--lib", ANDROID_JAR, "--classpath", stubs_cls, "--output", mods_dex, *cls_files], "d8 helpers")
+    run_step([JAVA_EXE, "-jar", BAKSMALI_JAR, "d", os.path.join(mods_dex, "classes.dex"), "-o", mods_smali], "baksmali helpers")
+
+    vp_dir = os.path.join(smali4_dir, "net", "prototux", "aare", "vauplay")
+    for f in os.listdir(vp_dir):
+        if f.startswith(("VauPlayVip3", "VauPlayYtPip", "VauPlayWireless")) and f.endswith(".smali"):
+            os.remove(os.path.join(vp_dir, f))
+
+    copied = 0
+    for r, _, fs in os.walk(mods_smali):
+        for f in fs:
+            if f.endswith(".smali"):
+                src = os.path.join(r, f)
+                rel = os.path.relpath(src, mods_smali)
+                dst = os.path.join(smali4_dir, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+                copied += 1
+
+    # Emit Compose pinch-zoom & graphicsLayer smali bridges
+    for fname, body in (
+        ("VauPlayVip3ZoomLayer.smali", ZOOM_LAYER_SMALI),
+        ("VauPlayVip3PinchHandler.smali", PINCH_HANDLER_SMALI),
+        ("VauPlayVip3PinchHandler$1.smali", PINCH_HANDLER_1_SMALI),
+    ):
+        open(os.path.join(vp_dir, fname), "w", encoding="utf-8").write(body)
+        copied += 1
+
+    print(f"    * Injected {copied} VIP3 + 2-finger pinch-zoom smali files (YT PiP removed)")
+
+
+def restore_v111_aa(smali4_dir: str) -> None:
+    v111_dex_dir = os.path.join(WORK_DIR, "dex_v111")
+    v111_smali4 = os.path.join(WORK_DIR, "smali4_v111")
+    os.makedirs(v111_dex_dir, exist_ok=True)
+    os.makedirs(v111_smali4, exist_ok=True)
+    with zipfile.ZipFile(V111_APK, "r") as z:
+        z.extract("classes4.dex", v111_dex_dir)
+    run_step([JAVA_EXE, "-jar", BAKSMALI_JAR, "d", os.path.join(v111_dex_dir, "classes4.dex"), "-o", v111_smali4], "baksmali v1.1.1")
+
+    aa_files = [
+        os.path.join("net", "prototux", "aare", "transport", "wireless", "HeadUnitNetwork.smali"),
+        os.path.join("net", "prototux", "aare", "transport", "wireless", "WirelessConnector.smali"),
+        os.path.join("net", "prototux", "aare", "aap", "wireless", "WirelessBootstrap.smali"),
+    ]
+    for rel in aa_files:
+        src = os.path.join(v111_smali4, rel)
+        dst = os.path.join(smali4_dir, rel)
+        assert os.path.exists(src), f"Missing in v1.1.1: {src}"
+        shutil.copy2(src, dst)
+    print("    * Restored v1.1.1 Android Auto wireless classes (HeadUnitNetwork, WirelessConnector, WirelessBootstrap)")
+
+
+def main() -> None:
+    t0 = time.time()
+    if os.path.exists(WORK_DIR):
+        shutil.rmtree(WORK_DIR)
+    os.makedirs(WORK_DIR, exist_ok=True)
+
+    smali4_dir = os.path.join(WORK_DIR, "smali4")
+    dex_dir = os.path.join(WORK_DIR, "dex")
+    os.makedirs(smali4_dir, exist_ok=True)
+    os.makedirs(dex_dir, exist_ok=True)
+
+    print("[*] Extracting & disassembling classes4.dex from VauPlayAuto_v1.1.17_VIP.apk...")
+    with zipfile.ZipFile(SRC_APK, "r") as z:
+        z.extract("classes4.dex", dex_dir)
+    run_step([JAVA_EXE, "-jar", BAKSMALI_JAR, "d", os.path.join(dex_dir, "classes4.dex"), "-o", smali4_dir], "baksmali")
+
+    print("[*] Restoring Android Auto wireless connection stack from VauPlayAuto_v1.1.1_VIP.apk...")
+    restore_v111_aa(smali4_dir)
+
+    print("[*] Compiling & injecting VIP 3 helpers (NO YT PiP + 2-finger pinch zoom)...")
+    compile_helpers(smali4_dir)
+
+    # Verify CarPreviewActivity stays LANDSCAPE (6)
+    cp_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "CarPreviewActivity.smali")
+    cp_txt = open(cp_path, "r", encoding="utf-8").read()
+    assert "const/4 p1, 0x6\n\n    .line 31\n    invoke-virtual {p0, p1}, Lnet/prototux/aare/ui/CarPreviewActivity;->setRequestedOrientation(I)V" in cp_txt
+    print("    * Verified CarPreviewActivity.smali: LANDSCAPE (SENSOR_LANDSCAPE=6)")
+
+    # Keep split-screen fix: always register "split-screen" in CarRuntime
+    rt_path = os.path.join(smali4_dir, "net", "prototux", "aare", "host", "CarRuntime.smali")
+    rt_txt = open(rt_path, "r", encoding="utf-8").read()
+    rt_txt = replace_once(
+        rt_txt,
+        """    .line 539
+    :cond_1a9
+    iget-object v0, v1, Lnet/prototux/aare/host/CarRuntime;->settings:Lnet/prototux/aare/Settings;
+
+    invoke-virtual {v0}, Lnet/prototux/aare/Settings;->getStandaloneApps()Z
+
+    move-result v0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    if-eqz v0, :cond_287
+
+    sget-object v0, Lnet/prototux/aare/launch/AppLauncher;->Companion:Lnet/prototux/aare/launch/AppLauncher$Companion;
+
+    iget-object v8, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    invoke-virtual {v0, v8}, Lnet/prototux/aare/launch/AppLauncher$Companion;->available(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_287
+
+    .line 541
+    new-instance v14, Lnet/prototux/aare/ui/car/CarAppEntry;
+
+    iget-object v0, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v12}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v8, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    sget v9, Lnet/prototux/aare/R$string;->split_app_label:I
+
+    invoke-virtual {v8, v9}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8, v13}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget v9, Lnet/prototux/aare/R$drawable;->ic_car_split:I
+
+    invoke-direct {v1, v9}, Lnet/prototux/aare/host/CarRuntime;->builtinIcon(I)Landroid/graphics/Bitmap;
+
+    move-result-object v18
+
+    sget-object v19, Lnet/prototux/aare/ui/car/CarAppKind;->SPLIT:Lnet/prototux/aare/ui/car/CarAppKind;
+
+    const-string v15, "split-screen"
+
+    move-object/from16 v16, v0
+
+    move-object/from16 v17, v8
+
+    invoke-direct/range {v14 .. v19}, Lnet/prototux/aare/ui/car/CarAppEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Bitmap;Lnet/prototux/aare/ui/car/CarAppKind;)V
+
+    invoke-interface {v5, v14}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z""",
+        """    .line 539
+    :cond_1a9
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    .line 541
+    new-instance v14, Lnet/prototux/aare/ui/car/CarAppEntry;
+
+    iget-object v0, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v12}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v8, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    sget v9, Lnet/prototux/aare/R$string;->split_app_label:I
+
+    invoke-virtual {v8, v9}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8, v13}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget v9, Lnet/prototux/aare/R$drawable;->ic_car_split:I
+
+    invoke-direct {v1, v9}, Lnet/prototux/aare/host/CarRuntime;->builtinIcon(I)Landroid/graphics/Bitmap;
+
+    move-result-object v18
+
+    sget-object v19, Lnet/prototux/aare/ui/car/CarAppKind;->SPLIT:Lnet/prototux/aare/ui/car/CarAppKind;
+
+    const-string v15, "split-screen"
+
+    move-object/from16 v16, v0
+
+    move-object/from16 v17, v8
+
+    invoke-direct/range {v14 .. v19}, Lnet/prototux/aare/ui/car/CarAppEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Bitmap;Lnet/prototux/aare/ui/car/CarAppKind;)V
+
+    invoke-interface {v5, v14}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    iget-object v0, v1, Lnet/prototux/aare/host/CarRuntime;->settings:Lnet/prototux/aare/Settings;
+
+    invoke-virtual {v0}, Lnet/prototux/aare/Settings;->getStandaloneApps()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_287
+
+    sget-object v0, Lnet/prototux/aare/launch/AppLauncher;->Companion:Lnet/prototux/aare/launch/AppLauncher$Companion;
+
+    iget-object v8, v1, Lnet/prototux/aare/host/CarRuntime;->context:Landroid/content/Context;
+
+    invoke-virtual {v0, v8}, Lnet/prototux/aare/launch/AppLauncher$Companion;->available(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_287""",
+        "CarRuntime always register split-screen entry",
+    )
+    open(rt_path, "w", encoding="utf-8").write(rt_txt)
+    print("    * Patched CarRuntime.smali: split-screen always registered")
+
+    # Patch DashVipGarage3Kt.smali
+    p3 = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "DashVipGarage3Kt.smali")
+    t3 = open(p3, "r", encoding="utf-8").read()
+
+    t3 = replace_once(
+        t3,
+        """    .line 1120
+    sget-object v15, Landroidx/compose/ui/Alignment;->Companion:Landroidx/compose/ui/Alignment$Companion;
+
+    invoke-virtual {v15}, Landroidx/compose/ui/Alignment$Companion;->getTop()Landroidx/compose/ui/Alignment$Vertical;
+
+    move-result-object v15
+
+    const/4 v12, 0x6
+
+    .line 1123
+    invoke-static {v8, v15, v5, v12}, Landroidx/compose/foundation/layout/RowKt;->rowMeasurePolicy(Landroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/ui/Alignment$Vertical;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/layout/MeasurePolicy;
+
+    move-result-object v8""",
+        """    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isPortrait()Z
+
+    move-result v15
+
+    if-eqz v15, :cond_vp_land_policy
+
+    check-cast v8, Landroidx/compose/foundation/layout/Arrangement$Vertical;
+
+    sget-object v15, Landroidx/compose/ui/Alignment;->Companion:Landroidx/compose/ui/Alignment$Companion;
+
+    invoke-virtual {v15}, Landroidx/compose/ui/Alignment$Companion;->getStart()Landroidx/compose/ui/Alignment$Horizontal;
+
+    move-result-object v15
+
+    const/4 v12, 0x6
+
+    invoke-static {v8, v15, v5, v12}, Landroidx/compose/foundation/layout/ColumnKt;->columnMeasurePolicy(Landroidx/compose/foundation/layout/Arrangement$Vertical;Landroidx/compose/ui/Alignment$Horizontal;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/layout/MeasurePolicy;
+
+    move-result-object v8
+
+    goto :goto_vp_policy_done
+
+    :cond_vp_land_policy
+    sget-object v15, Landroidx/compose/ui/Alignment;->Companion:Landroidx/compose/ui/Alignment$Companion;
+
+    invoke-virtual {v15}, Landroidx/compose/ui/Alignment$Companion;->getTop()Landroidx/compose/ui/Alignment$Vertical;
+
+    move-result-object v15
+
+    const/4 v12, 0x6
+
+    invoke-static {v8, v15, v5, v12}, Landroidx/compose/foundation/layout/RowKt;->rowMeasurePolicy(Landroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/ui/Alignment$Vertical;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/layout/MeasurePolicy;
+
+    move-result-object v8
+
+    :goto_vp_policy_done""",
+        "VIP3 auto portrait Column / landscape Row measure policy",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    .line 244
+    invoke-static {v2, v15, v7, v8}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;""",
+        """    .line 244
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isPortrait()Z
+
+    move-result v15
+
+    if-eqz v15, :cond_vp_f1_land
+
+    const/4 v15, 0x0
+
+    invoke-static {v2, v15, v7, v8}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxWidth$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    goto :goto_vp_f1_done
+
+    :cond_vp_f1_land
+    const/4 v15, 0x0
+
+    invoke-static {v2, v15, v7, v8}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    :goto_vp_f1_done
+    const/4 v15, 0x0""",
+        "VIP3 Frame 1 fillMaxWidth portrait / fillMaxHeight landscape",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    :goto_vp_f1_done
+    const/4 v15, 0x0
+
+    move-result-object v2""",
+        """    :goto_vp_f1_done
+    const/4 v15, 0x0""",
+        "VIP3 Frame 1 cleanup move-result",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    const/high16 v17, 0x41900000    # 18.0f
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->width-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x1
+
+    const/16 v19, 0x0
+
+    invoke-static/range {v16 .. v19}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;""",
+        """    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isPortrait()Z
+
+    move-result v17
+
+    if-eqz v17, :cond_vp_div_land
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getDividerSizeDp()F
+
+    move-result v17
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x1
+
+    const/16 v19, 0x0
+
+    invoke-static/range {v16 .. v19}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxWidth$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    goto :goto_vp_div_done
+
+    :cond_vp_div_land
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getDividerSizeDp()F
+
+    move-result v17
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->width-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x1
+
+    const/16 v19, 0x0
+
+    invoke-static/range {v16 .. v19}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    :goto_vp_div_done""",
+        "VIP3 dynamic adaptive divider",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    :goto_vp_div_done
+
+    move-result-object v16""",
+        """    :goto_vp_div_done""",
+        "VIP3 divider cleanup move-result",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    :goto_vp_div_done
+
+    const/16 v17, 0x0
+
+    move-object/from16 v18, v5
+
+    const/16 v19, 0x36
+
+    const/16 v20, 0x4
+
+    invoke-static/range {v15 .. v20}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V""",
+        """    :goto_vp_div_done
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dividerUpdater()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v17
+
+    move-object/from16 v18, v5
+
+    const/16 v19, 0x186
+
+    const/16 v20, 0x0
+
+    invoke-static/range {v15 .. v20}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V""",
+        "VIP3 divider updater and dynamic modifier",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    .line 456
+    invoke-static {v2, v15, v4, v3}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2""",
+        """    .line 456
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isPortrait()Z
+
+    move-result v15
+
+    if-eqz v15, :cond_vp_f2_land
+
+    const/4 v15, 0x0
+
+    invoke-static {v2, v15, v4, v3}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxWidth$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    goto :goto_vp_f2_done
+
+    :cond_vp_f2_land
+    const/4 v15, 0x0
+
+    invoke-static {v2, v15, v4, v3}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxHeight$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    :goto_vp_f2_done""",
+        "VIP3 Frame 2 fillMaxWidth portrait / fillMaxHeight landscape",
+    )
+
+    t3 = replace_once(
+        t3,
+        """    const/high16 v3, 0x42d20000    # 105.0f
+
+    .line 2281
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F""",
+        """    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getDockMusicTextWidthDp()F
+
+    move-result v3
+
+    .line 2281
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F""",
+        "VIP3 adaptive dock music width",
+    )
+
+    # Transparent frameless Frame 2
+    t3 = replace_once(
+        t3,
+        """    move-wide/from16 v25, v73
+
+    .line 458
+    invoke-static/range {v24 .. v29}, Landroidx/compose/foundation/BackgroundKt;->background-bw27NRU$default(Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 1923
+    invoke-static/range {v75 .. v75}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v3
+
+    invoke-static/range {v76 .. v76}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v4
+
+    .line 459
+    invoke-static {v4}, Landroidx/compose/foundation/shape/RoundedCornerShapeKt;->RoundedCornerShape-0680j_4(F)Landroidx/compose/foundation/shape/RoundedCornerShape;
+
+    move-result-object v4
+
+    check-cast v4, Landroidx/compose/ui/graphics/Shape;
+
+    invoke-static {v2, v3, v11, v12, v4}, Landroidx/compose/foundation/BorderKt;->border-xT4_qwU(Landroidx/compose/ui/Modifier;FJLandroidx/compose/ui/graphics/Shape;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 1924
+    invoke-static/range {v70 .. v70}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v3
+
+    invoke-static/range {v70 .. v70}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v4
+
+    .line 460
+    invoke-static {v2, v3, v4}, Landroidx/compose/foundation/layout/PaddingKt;->padding-VpY3zN4(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 461
+    sget-object v3, Landroidx/compose/foundation/layout/Arrangement;->INSTANCE:Landroidx/compose/foundation/layout/Arrangement;
+
+    .line 1925
+    invoke-static/range {v85 .. v85}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F""",
+        """    const-wide/16 v25, 0x0
+
+    .line 458
+    invoke-static/range {v24 .. v29}, Landroidx/compose/foundation/BackgroundKt;->background-bw27NRU$default(Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 1923
+    const/4 v3, 0x0
+
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v3
+
+    invoke-static/range {v76 .. v76}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v4
+
+    .line 459
+    invoke-static {v4}, Landroidx/compose/foundation/shape/RoundedCornerShapeKt;->RoundedCornerShape-0680j_4(F)Landroidx/compose/foundation/shape/RoundedCornerShape;
+
+    move-result-object v4
+
+    check-cast v4, Landroidx/compose/ui/graphics/Shape;
+
+    const-wide/16 v11, 0x0
+
+    invoke-static {v2, v3, v11, v12, v4}, Landroidx/compose/foundation/BorderKt;->border-xT4_qwU(Landroidx/compose/ui/Modifier;FJLandroidx/compose/ui/graphics/Shape;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 1924
+    const/4 v3, 0x0
+
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-static {v4}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v4
+
+    .line 460
+    invoke-static {v2, v3, v4}, Landroidx/compose/foundation/layout/PaddingKt;->padding-VpY3zN4(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    .line 461
+    sget-object v3, Landroidx/compose/foundation/layout/Arrangement;->INSTANCE:Landroidx/compose/foundation/layout/Arrangement;
+
+    .line 1925
+    const/4 v4, 0x0
+
+    invoke-static {v4}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F""",
+        "VIP3 transparent frameless Frame 2",
+    )
+
+    # Collapse Frame 2 header Row height to 0dp
+    t3 = replace_once(
+        t3,
+        """    .line 464
+    invoke-static {v3, v10, v15, v2, v4}, Landroidx/compose/foundation/layout/PaddingKt;->padding-VpY3zN4$default(Landroidx/compose/ui/Modifier;FFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v3""",
+        """    .line 464
+    invoke-static {v3, v10, v15, v2, v4}, Landroidx/compose/foundation/layout/PaddingKt;->padding-VpY3zN4$default(Landroidx/compose/ui/Modifier;FFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    invoke-static {v4}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v4
+
+    invoke-static {v3, v4}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v3""",
+        "VIP3 collapse Frame 2 header Row height to 0dp",
+    )
+
+    # Bind native "Äá»•i app" lambda
+    t3 = replace_once(
+        t3,
+        """    .line 501
+    :cond_213e
+    move-object/from16 v30, v2
+
+    check-cast v30, Lkotlin/jvm/functions/Function0;""",
+        """    .line 501
+    :cond_213e
+    move-object/from16 v30, v2
+
+    check-cast v30, Lkotlin/jvm/functions/Function0;
+
+    invoke-static/range {v30 .. v30}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->setChangeAppAction(Lkotlin/jvm/functions/Function0;)V""",
+        "VIP3 bind native change-app lambda",
+    )
+
+    # Transparent inner map Box
+    t3 = replace_once(
+        t3,
+        """    if-eqz v64, :cond_22b6
+
+    const-wide v2, 0xff0b1120L
+
+    goto :goto_22bb
+
+    :cond_22b6
+    const-wide v2, 0xffdceefbL
+
+    .line 516
+    :goto_22bb
+    invoke-static {v2, v3}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J""",
+        """    const-wide/16 v2, 0x0
+
+    .line 516
+    invoke-static {v2, v3}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J""",
+        "VIP3 inner map Box transparent background",
+    )
+
+    # Apply clipToBounds + 2-finger pinch pointerInput + graphicsLayer on Frame 2 map content ($p2)
+    # AND overlay [â‡„ Äá»•i app] [â¤¢/â¤¡] (NO YT PiP!)
+    t3 = replace_once(
+        t3,
+        """    invoke-static {v2, v15, v10, v4}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxSize$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    shr-int/lit8 v3, v44, 0x3
+
+    and-int/lit8 v3, v3, 0x70
+
+    const/16 v50, 0x6
+
+    or-int/lit8 v3, v3, 0x6
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    move-object/from16 v10, p2
+
+    invoke-interface {v10, v2, v5, v3}, Lkotlin/jvm/functions/Function3;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V""",
+        """    invoke-static {v2, v15, v10, v4}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxSize$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroidx/compose/ui/draw/ClipKt;->clipToBounds(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    sget-object v4, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    sget-object v10, Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;->INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3PinchHandler;
+
+    check-cast v10, Landroidx/compose/ui/input/pointer/PointerInputEventHandler;
+
+    invoke-static {v2, v4, v10}, Landroidx/compose/ui/input/pointer/SuspendingPointerInputFilterKt;->pointerInput(Landroidx/compose/ui/Modifier;Ljava/lang/Object;Landroidx/compose/ui/input/pointer/PointerInputEventHandler;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    sget-object v4, Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;->INSTANCE:Lnet/prototux/aare/vauplay/VauPlayVip3ZoomLayer;
+
+    check-cast v4, Lkotlin/jvm/functions/Function1;
+
+    invoke-static {v2, v4}, Landroidx/compose/ui/graphics/GraphicsLayerModifierKt;->graphicsLayer(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v2
+
+    const/4 v4, 0x0
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    move-object/from16 v10, p2
+
+    invoke-interface {v10, v2, v5, v3}, Lkotlin/jvm/functions/Function3;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->mapBarFactory()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v15
+
+    sget-object v16, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
+
+    check-cast v16, Landroidx/compose/ui/Modifier;
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x1
+
+    const/16 v19, 0x0
+
+    invoke-static/range {v16 .. v19}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxWidth$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/high16 v17, 0x42200000    # 40.0f
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->mapBarUpdater()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v17
+
+    move-object/from16 v18, v5
+
+    const/16 v19, 0x1b6
+
+    const/16 v20, 0x0
+
+    invoke-static/range {v15 .. v20}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V""",
+        "VIP3 Frame 2 pinch-to-zoom + floating map bar (no YT PiP)",
+    )
+
+    # REMOVE dockPill from Column completely so Frame 1 (Car) & Frame 2 (Map) expand FULL height!
+    t3 = replace_once(
+        t3,
+        """    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillFactory()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v15
+
+    sget-object v16, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
+
+    check-cast v16, Landroidx/compose/ui/Modifier;
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x1
+
+    const/16 v19, 0x0
+
+    invoke-static/range {v16 .. v19}, Landroidx/compose/foundation/layout/SizeKt;->fillMaxWidth$default(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/high16 v17, 0x41a00000    # 20.0f
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillUpdater()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v17
+
+    move-object/from16 v18, v5
+
+    const/16 v19, 0x1b6
+
+    const/16 v20, 0x0
+
+    invoke-static/range {v15 .. v20}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V""",
+        """    # dockPill moved to floating BottomCenter overlay inside root Box (0dp stolen from Map/Car!)""",
+        "VIP3 remove dockPill height from Column",
+    )
+
+    # Overlay ONLY floating swipe-only dock handle (260dp x 28dp, dynamic bottom padding: 58dp shown / 0dp hidden)
+    t3 = replace_once(
+        t3,
+        """    .line 209
+    :goto_4455
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 1060
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 3067
+    invoke-interface {v5}, Landroidx/compose/runtime/Composer;->endNode()V""",
+        """    .line 209
+    :goto_4455
+    # Global dockPill is mounted in CarShellKt & SplitScreenKt!
+
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 1060
+    invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 3067
+    invoke-interface {v5}, Landroidx/compose/runtime/Composer;->endNode()V""",
+        "VIP3 floating swipe-only dock handle (NO YT PiP)",
+    )
+
+    open(p3, "w", encoding="utf-8").write(t3)
+    print("    * Patched DashVipGarage3Kt.smali: 2-finger pinch zoom + swipe dock handle + NO YT PiP")
+
+
+    # Hide DesktopStatusBar (date / wifi / battery bar) in split-screen so tiles fill full frame
+    ss_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "SplitScreenKt.smali")
+    ss = open(ss_path, "r", encoding="utf-8").read()
+    ss = replace_once(
+        ss,
+        """    .line 401
+    invoke-static {v14, v6, v7}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    if-eqz v17, :cond_bd3""",
+        """    .line 401
+    invoke-static {v14, v6, v7}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    goto :cond_bd3""",
+        "SplitScreenKt hide DesktopStatusBar for full-frame split screen",
+    )
+    open(ss_path, "w", encoding="utf-8").write(ss)
+    print("    * Patched SplitScreenKt.smali: hid DesktopStatusBar (date/wifi/battery) for full-frame split screen")
+
+
+    # 1) CarShellKt: mount global swipe-only dock pill in CarShell root Box (covers ALL dashboards/launcher/apps)
+    cs_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "CarShellKt.smali")
+    cs = open(cs_path, "r", encoding="utf-8").read()
+    cs = replace_once(
+        cs,
+        """    invoke-static {v0, v1, v2, v8, v11}, Lnet/prototux/aare/ui/car/CallCardKt;->CallOverlay(Lnet/prototux/aare/ui/car/CarUiState;Lnet/prototux/aare/ui/car/CarActions;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+
+    .line 121""",
+        """    invoke-static {v0, v1, v2, v8, v11}, Lnet/prototux/aare/ui/car/CallCardKt;->CallOverlay(Lnet/prototux/aare/ui/car/CarUiState;Lnet/prototux/aare/ui/car/CarActions;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillFactory()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v15
+
+    sget-object v16, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
+
+    check-cast v16, Landroidx/compose/ui/Modifier;
+
+    sget-object v17, Landroidx/compose/ui/Alignment;->Companion:Landroidx/compose/ui/Alignment$Companion;
+
+    invoke-virtual/range {v17 .. v17}, Landroidx/compose/ui/Alignment$Companion;->getBottomCenter()Landroidx/compose/ui/Alignment;
+
+    move-result-object v17
+
+    move-object/from16 v18, v14
+
+    move-object/from16 v19, v16
+
+    move-object/from16 v20, v17
+
+    invoke-interface/range {v18 .. v20}, Landroidx/compose/foundation/layout/BoxScope;->align(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/16 v17, 0x0
+
+    const/16 v18, 0x0
+
+    const/16 v19, 0x0
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getDockHandleBottomPaddingDp()F
+
+    move-result v20
+
+    invoke-static/range {v20 .. v20}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v20
+
+    invoke-static/range {v16 .. v20}, Landroidx/compose/foundation/layout/PaddingKt;->padding-qDBjuR0(Landroidx/compose/ui/Modifier;FFFF)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/high16 v17, 0x43820000    # 260.0f
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->width-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    const/high16 v17, 0x41e00000    # 28.0f
+
+    invoke-static/range {v17 .. v17}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v17
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v16
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillUpdater()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v17
+
+    move-object/from16 v18, v8
+
+    const/16 v19, 0x186
+
+    const/16 v20, 0x0
+
+    invoke-static/range {v15 .. v20}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+
+    .line 121""",
+        "CarShellKt mount global swipe-only dock pill",
+    )
+    open(cs_path, "w", encoding="utf-8").write(cs)
+    print("    * Patched CarShellKt.smali: global swipe-only dock pill mounted in CarShell")
+
+    # 2) PremiumDashboardsKt: hide CompactCarBottomBar when !isDockVisible()
+    pd_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "PremiumDashboardsKt.smali")
+    pd = open(pd_path, "r", encoding="utf-8").read()
+    pd = replace_once(
+        pd,
+        """    .line 164
+    :cond_64
+    invoke-virtual {v9}, Lnet/prototux/aare/ui/car/CarUiState;->getNight()Z""",
+        """    .line 164
+    :cond_64
+    const v0, 0x55aa1124
+
+    invoke-interface {v11, v0}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isDockVisible()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_vp_cb_hide
+
+    invoke-virtual {v9}, Lnet/prototux/aare/ui/car/CarUiState;->getNight()Z""",
+        "CompactCarBottomBar startReplaceGroup dock hide",
+    )
+    pd = replace_once(
+        pd,
+        """    invoke-static {v12, v0, v11, v1}, Landroidx/compose/runtime/CompositionLocalKt;->CompositionLocalProvider(Landroidx/compose/runtime/ProvidedValue;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z""",
+        """    invoke-static {v12, v0, v11, v1}, Landroidx/compose/runtime/CompositionLocalKt;->CompositionLocalProvider(Landroidx/compose/runtime/ProvidedValue;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+
+    :cond_vp_cb_hide
+    invoke-interface {v11}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z""",
+        "CompactCarBottomBar endReplaceGroup dock hide",
+    )
+    open(pd_path, "w", encoding="utf-8").write(pd)
+    print("    * Patched PremiumDashboardsKt.smali: CompactCarBottomBar respects isDockVisible()")
+
+    # 3) DashVipGarageKt (VIP 1): wrap inline 54dp dock in isDockVisible()
+    vg_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "DashVipGarageKt.smali")
+    vg = open(vg_path, "r", encoding="utf-8").read()
+    vg = replace_once(
+        vg,
+        """    .line 1975
+    invoke-static {v15}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 587
+    sget-object v10, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;""",
+        """    .line 1975
+    invoke-static {v15}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    const v10, 0x55aa1125
+
+    invoke-interface {v15, v10}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isDockVisible()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_vp1_dock_hide
+
+    .line 587
+    sget-object v10, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;""",
+        "VIP1 dock startReplaceGroup",
+    )
+    vg = replace_once(
+        vg,
+        """    .line 897
+    invoke-static {v15}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    .line 2192
+    invoke-interface {v15}, Landroidx/compose/runtime/Composer;->endNode()V""",
+        """    .line 897
+    invoke-static {v15}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    :cond_vp1_dock_hide
+    invoke-interface {v15}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    .line 2192
+    invoke-interface {v15}, Landroidx/compose/runtime/Composer;->endNode()V""",
+        "VIP1 dock endReplaceGroup",
+    )
+    open(vg_path, "w", encoding="utf-8").write(vg)
+    print("    * Patched DashVipGarageKt.smali: VIP 1 dock respects isDockVisible()")
+
+    # 4) SplitScreenKt: hide DesktopDock when !isDockVisible() + mount swipe-only dock pill in SplitScreen root Box
+    ss_path2 = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "SplitScreenKt.smali")
+    ss2 = open(ss_path2, "r", encoding="utf-8").read()
+    ss2 = replace_once(
+        ss2,
+        """    invoke-virtual {p0}, Lnet/prototux/aare/ui/car/DockLook;->getEnabled()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_7d""",
+        """    invoke-virtual {p0}, Lnet/prototux/aare/ui/car/DockLook;->getEnabled()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_7d
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->isDockVisible()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_7d""",
+        "SplitScreenKt DesktopDock respects isDockVisible()",
+    )
+    ss2 = replace_once(
+        ss2,
+        """    invoke-static {v2, v3, v1, v4}, Lnet/prototux/aare/ui/car/SplitScreenKt;->Greeting(Lnet/prototux/aare/host/CarRuntime;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+
+    .line 333""",
+        """    invoke-static {v2, v3, v1, v4}, Lnet/prototux/aare/ui/car/SplitScreenKt;->Greeting(Lnet/prototux/aare/host/CarRuntime;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillFactory()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v3
+
+    sget-object v4, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
+
+    check-cast v4, Landroidx/compose/ui/Modifier;
+
+    sget-object v5, Landroidx/compose/ui/Alignment;->Companion:Landroidx/compose/ui/Alignment$Companion;
+
+    invoke-virtual {v5}, Landroidx/compose/ui/Alignment$Companion;->getBottomCenter()Landroidx/compose/ui/Alignment;
+
+    move-result-object v5
+
+    invoke-interface {v6, v4, v5}, Landroidx/compose/foundation/layout/BoxScope;->align(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->getDockHandleBottomPaddingDp()F
+
+    move-result v9
+
+    invoke-static {v9}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v9
+
+    invoke-static {v4, v5, v7, v8, v9}, Landroidx/compose/foundation/layout/PaddingKt;->padding-qDBjuR0(Landroidx/compose/ui/Modifier;FFFF)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    const/high16 v5, 0x43820000    # 260.0f
+
+    invoke-static {v5}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v5
+
+    invoke-static {v4, v5}, Landroidx/compose/foundation/layout/SizeKt;->width-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    const/high16 v5, 0x41e00000    # 28.0f
+
+    invoke-static {v5}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result v5
+
+    invoke-static {v4, v5}, Landroidx/compose/foundation/layout/SizeKt;->height-3ABfNKs(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->dockPillUpdater()Lkotlin/jvm/functions/Function1;
+
+    move-result-object v5
+
+    const/16 v7, 0x186
+
+    const/4 v8, 0x0
+
+    move-object v6, v1
+
+    invoke-static/range {v3 .. v8}, Landroidx/compose/ui/viewinterop/AndroidView_androidKt;->AndroidView(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+
+    .line 333""",
+        "SplitScreenKt mount swipe-only dock pill",
+    )
+    open(ss_path2, "w", encoding="utf-8").write(ss2)
+    print("    * Patched SplitScreenKt.smali: DesktopDock respects isDockVisible() + swipe-only pill")
+
+    # 5) Hide FloatingSpeedBadge ("P 0 km/h") in split-screen / desktop mode (CarShellKt.smali)
+    cs_path2 = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "CarShellKt.smali")
+    cs2 = open(cs_path2, "r", encoding="utf-8").read()
+    cs2 = replace_once(
+        cs2,
+        """    .line 132
+    invoke-virtual {v0}, Lnet/prototux/aare/ui/car/CarUiState;->getAlwaysShowSpeed()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_24d""",
+        """    .line 132
+    goto :cond_24d""",
+        "CarShellKt hide FloatingSpeedBadge (P 0 km/h) in split-screen",
+    )
+    open(cs_path2, "w", encoding="utf-8").write(cs2)
+    print("    * Patched CarShellKt.smali: hid P 0 km/h FloatingSpeedBadge in split-screen")
+
+    # 6) Hook CarRuntime.setScreenBack -> VauPlayVip3State.setScreenBack
+    cr_path = os.path.join(smali4_dir, "net", "prototux", "aare", "host", "CarRuntime.smali")
+    cr = open(cr_path, "r", encoding="utf-8").read()
+    cr = replace_once(
+        cr,
+        """    .line 950
+    iput-object p1, p0, Lnet/prototux/aare/host/CarRuntime;->screenBack:Lkotlin/jvm/functions/Function0;
+
+    return-void""",
+        """    .line 950
+    iput-object p1, p0, Lnet/prototux/aare/host/CarRuntime;->screenBack:Lkotlin/jvm/functions/Function0;
+
+    invoke-static {p1}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->setScreenBack(Lkotlin/jvm/functions/Function0;)V
+
+    return-void""",
+        "CarRuntime hook setScreenBack for VIP 3 dock Back button",
+    )
+    open(cr_path, "w", encoding="utf-8").write(cr)
+    print("    * Patched CarRuntime.smali: hooked setScreenBack -> VauPlayVip3State")
+
+    # 7) Add Back button to VIP 3 dock (DashVipGarage3Kt.smali)
+    dv3_path = os.path.join(smali4_dir, "net", "prototux", "aare", "ui", "car", "DashVipGarage3Kt.smali")
+    dv3 = open(dv3_path, "r", encoding="utf-8").read()
+    dv3 = replace_once(
+        dv3,
+        """    sget-object v19, Lnet/prototux/aare/vauplay/VauPlayPassengerAction;->ARRIVAL:Lnet/prototux/aare/vauplay/VauPlayPassengerAction;
+
+    check-cast v19, Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v20, v5
+
+    const/16 v21, 0xc30
+
+    const/16 v22, 0x4
+
+    invoke-static/range {v15 .. v22}, Lnet/prototux/aare/ui/car/DashVipGarage3Kt;->Vip3DockBtn-sW7UJKQ(Landroidx/compose/ui/graphics/vector/ImageVector;JLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V""",
+        """    sget-object v19, Lnet/prototux/aare/vauplay/VauPlayPassengerAction;->ARRIVAL:Lnet/prototux/aare/vauplay/VauPlayPassengerAction;
+
+    check-cast v19, Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v20, v5
+
+    const/16 v21, 0xc30
+
+    const/16 v22, 0x4
+
+    invoke-static/range {v15 .. v22}, Lnet/prototux/aare/ui/car/DashVipGarage3Kt;->Vip3DockBtn-sW7UJKQ(Landroidx/compose/ui/graphics/vector/ImageVector;JLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+
+    sget-object v15, Landroidx/compose/material/icons/Icons$AutoMirrored$Rounded;->INSTANCE:Landroidx/compose/material/icons/Icons$AutoMirrored$Rounded;
+
+    invoke-static {v15}, Landroidx/compose/material/icons/automirrored/rounded/ArrowBackKt;->getArrowBack(Landroidx/compose/material/icons/Icons$AutoMirrored$Rounded;)Landroidx/compose/ui/graphics/vector/ImageVector;
+
+    move-result-object v15
+
+    const-wide v16, 0xff64748bL
+
+    invoke-static/range {v16 .. v17}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
+
+    move-result-wide v16
+
+    const/16 v18, 0x0
+
+    invoke-static {}, Lnet/prototux/aare/vauplay/VauPlayVip3State;->backAction()Lkotlin/jvm/functions/Function0;
+
+    move-result-object v19
+
+    move-object/from16 v20, v5
+
+    const/16 v21, 0xc30
+
+    const/16 v22, 0x4
+
+    invoke-static/range {v15 .. v22}, Lnet/prototux/aare/ui/car/DashVipGarage3Kt;->Vip3DockBtn-sW7UJKQ(Landroidx/compose/ui/graphics/vector/ImageVector;JLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V""",
+        "DashVipGarage3Kt add Back button to VIP 3 dock",
+    )
+    open(dv3_path, "w", encoding="utf-8").write(dv3)
+    print("    * Patched DashVipGarage3Kt.smali: added Back button to VIP 3 dock")
+
+    # Sync version constants to 1.1.25 (0x278d)
+    bc_path = os.path.join(smali4_dir, "net", "prototux", "aare", "BuildConfig.smali")
+    bc = open(bc_path, "r", encoding="utf-8").read()
+    bc, c1 = re.subn(r"\.field public static final VERSION_CODE:I = 0x[0-9a-fA-F]+", f".field public static final VERSION_CODE:I = {NEW_VER_CODE_HEX}", bc)
+    bc, c2 = re.subn(r'\.field public static final VERSION_NAME:Ljava/lang/String; = "[^"]+"', f'.field public static final VERSION_NAME:Ljava/lang/String; = "{NEW_VER_NAME}"', bc)
+    assert c1 == 1 and c2 == 1
+    open(bc_path, "w", encoding="utf-8").write(bc)
+
+    stale_targets = [
+        ("UpdateChecker.smali", [(OLD_VER_CODE_HEX, NEW_VER_CODE_HEX), (f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}'), (f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"')]),
+        (os.path.join("ui", "PhoneHomeKt.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"')]),
+        (os.path.join("ui", "MainActivityKt.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"')]),
+        (os.path.join("vauplay", "VauPlayMods.smali"), [(OLD_VER_CODE_HEX, NEW_VER_CODE_HEX), (OLD_VER_NAME, NEW_VER_NAME)]),
+        (os.path.join("account", "Account.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"'), (f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}')]),
+        (os.path.join("account", "Account$uploadLog$2.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"'), (f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}')]),
+        (os.path.join("account", "CrashReporter.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"'), (f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}')]),
+        (os.path.join("car", "CarPhotoFetcher.smali"), [(f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}')]),
+        (os.path.join("car", "DriveReport.smali"), [(f'"{OLD_VER_NAME}"', f'"{NEW_VER_NAME}"'), (f'VauPlayAuto/{OLD_VER_NAME}', f'VauPlayAuto/{NEW_VER_NAME}')]),
+    ]
+    for rel, repls in stale_targets:
+        fp = os.path.join(smali4_dir, "net", "prototux", "aare", rel)
+        txt = open(fp, "r", encoding="utf-8").read()
+        orig = txt
+        for old, new in repls:
+            txt = txt.replace(old, new)
+        if txt != orig:
+            open(fp, "w", encoding="utf-8").write(txt)
+    print(f"    * Synced version constants -> {NEW_VER_NAME} ({NEW_VER_CODE_HEX})")
+
+    print("[*] Assembling & verifying classes4.dex...")
+    out_dex = os.path.join(WORK_DIR, "classes4.dex")
+    run_step([JAVA_EXE, "-jar", SMALI_JAR, "a", smali4_dir, "-o", out_dex], "smali")
+    run_step([DEXDUMP_EXE, "-c", out_dex], "dexdump -c")
+
+    print("[*] Updating AndroidManifest.xml (version 1.1.25, clean of YT PiP permissions/queries)...")
+    manifest_dir = os.path.join(WORK_DIR, "apk_meta")
+    run_step([APKTOOL_CMD, "d", "-s", "-f", SRC_APK, "-o", manifest_dir], "apktool d")
+
+    yml_path = os.path.join(manifest_dir, "apktool.yml")
+    yml = open(yml_path, "r", encoding="utf-8").read()
+    yml, y1 = re.subn(r"versionCode:\s*['\"]?\d+['\"]?", f"versionCode: {NEW_VER_CODE}", yml)
+    yml, y2 = re.subn(r"versionName:\s*['\"]?[^'\"\r\n]+['\"]?", f"versionName: {NEW_VER_NAME}", yml)
+    assert y1 == 1 and y2 == 1
+    open(yml_path, "w", encoding="utf-8").write(yml)
+
+    mf_path = os.path.join(manifest_dir, "AndroidManifest.xml")
+    mf = open(mf_path, "r", encoding="utf-8").read()
+    assert 'screenOrientation="portrait"' not in mf
+    assert 'SYSTEM_ALERT_WINDOW' not in mf
+    assert 'supportsPictureInPicture' not in mf
+
+    rebuilt_meta = os.path.join(WORK_DIR, "meta_rebuilt.apk")
+    run_step([APKTOOL_CMD, "b", manifest_dir, "-o", rebuilt_meta], "apktool b")
+    with zipfile.ZipFile(rebuilt_meta, "r") as z:
+        new_manifest_bin = z.read("AndroidManifest.xml")
+
+    print("[*] Repackaging, aligning & signing VauPlayAuto_v1.1.25_VIP.apk...")
+    unsigned_apk = os.path.join(WORK_DIR, "unsigned.apk")
+    with zipfile.ZipFile(SRC_APK, "r") as zin, zipfile.ZipFile(unsigned_apk, "w") as zout:
+        for info in zin.infolist():
+            name = info.filename
+            if name.startswith("META-INF/"):
+                continue
+            if name == "AndroidManifest.xml":
+                data = new_manifest_bin
+            elif name == "classes4.dex":
+                data = open(out_dex, "rb").read()
+            else:
+                data = zin.read(name)
+            zi = zipfile.ZipInfo(name, date_time=(2026, 12, 24, 0, 0, 0))
+            zi.compress_type = info.compress_type
+            zi.external_attr = info.external_attr
+            zout.writestr(zi, data)
+
+    aligned_apk = os.path.join(WORK_DIR, "aligned.apk")
+    run_step([ZIPALIGN_EXE, "-f", "-P", "16", "4", unsigned_apk, aligned_apk], "zipalign")
+    run_step([ZIPALIGN_EXE, "-c", "-P", "16", "4", aligned_apk], "zipalign -c")
+
+    if os.path.exists(OUT_APK):
+        os.remove(OUT_APK)
+    run_step(
+        [
+            APKSIGNER_BAT, "sign",
+            "--ks", KEYSTORE,
+            "--ks-key-alias", KEY_ALIAS,
+            "--ks-pass", f"pass:{KEY_PASS}",
+            "--key-pass", f"pass:{KEY_PASS}",
+            "--v2-signing-enabled", "true",
+            "--v3-signing-enabled", "true",
+            "--out", OUT_APK,
+            aligned_apk,
+        ],
+        "apksigner sign",
+    )
+    run_step([APKSIGNER_BAT, "verify", "--verbose", OUT_APK], "apksigner verify")
+    badging = run_step([AAPT2_EXE, "dump", "badging", OUT_APK], "aapt2 dump badging").stdout
+    for line in badging.splitlines():
+        if line.startswith(("package:", "launchable-activity:")):
+            print("   ", line)
+
+    sz = os.path.getsize(OUT_APK)
+    sha256 = hashlib.sha256(open(OUT_APK, "rb").read()).hexdigest()
+    print(f"[+] DONE in {time.time() - t0:.1f}s -> {OUT_APK}")
+    print(f"    Size: {sz:,} bytes ({sz / (1024 * 1024):.2f} MB)")
+    print(f"    SHA256: {sha256}")
+
+
+if __name__ == "__main__":
+    main()
+
