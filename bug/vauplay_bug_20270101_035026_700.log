@@ -1,0 +1,251 @@
+=== VauPlay Auto Bug Report ===
+time=2027-01-01 03:50:26 +0000
+kind=FATAL_CRASH
+app=com.vauplay.auto v1.6.5 (10605)
+device=Tcl 5033D (Android 15 / API 35)
+thread=main
+
+--- EXCEPTION ---
+java.lang.VerifyError: Verifier rejected class net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object) failed to verify: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object): [0x33] copyRes1 v1<- result0 type=Undefined (declaration of 'net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1' appears in /data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/base.apk!classes4.dex)
+	at net.prototux.aare.ui.AccountScreensKt.SendLogDialog$lambda$15$0$0(AccountScreens.kt:661)
+	at net.prototux.aare.ui.AccountScreensKt.$r8$lambda$NZFMGM65AqjuM2wWnZNzP9a0RjM(Unknown Source:0)
+	at net.prototux.aare.ui.AccountScreensKt$$ExternalSyntheticLambda80.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
+	at androidx.compose.foundation.ClickableNode.handleUpEvent(Clickable.kt:950)
+	at androidx.compose.foundation.ClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:884)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:445)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:431)
+	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:285)
+	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:182)
+	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:116)
+	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2869)
+	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2809)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:2630)
+	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:483)
+	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:1981)
+	at android.app.Dialog.dispatchTouchEvent(Dialog.java:937)
+	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:441)
+	at android.view.View.dispatchPointerEvent(View.java:16904)
+	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:8122)
+	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7881)
+	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7259)
+	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7448)
+	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+	at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7505)
+	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+	at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10438)
+	at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10389)
+	at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10357)
+	at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10580)
+	at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:295)
+	at android.os.MessageQueue.nativePollOnce(Native Method)
+	at android.os.MessageQueue.next(MessageQueue.java:387)
+	at android.os.Looper.loopOnce(Looper.java:189)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8971)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:597)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:919)
+
+
+--- LOGCAT TAIL ---
+--------- beginning of main
+01-01 03:40:38.584 I/om.vauplay.auto( 6018): Using CollectorTypeCMC GC.
+01-01 03:40:38.585 W/om.vauplay.auto( 6018): Unexpected CPU variant for x86: x86_64.
+01-01 03:40:38.585 W/om.vauplay.auto( 6018): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+01-01 03:40:38.585 V/libnb   ( 6018): enter native_bridge2_initialize /data/user/0/com.vauplay.auto/code_cache arm64
+01-01 03:40:38.585 E/libnb   ( 6018): The translator implementation library has not been set.
+01-01 03:40:38.644 I/om.vauplay.auto( 6018): type=1400 audit(0.0:800): avc:  denied  { execmod } for  path="/system/lib64/libhoudini.so" dev="sda6" ino=2826 scontext=u:r:untrusted_app:s0:c61,c256,c512,c768 tcontext=u:object_r:system_lib_file:s0 tclass=file permissive=1 app=com.vauplay.auto
+01-01 03:40:38.648 I/om.vauplay.auto( 6018): type=1400 audit(0.0:801): avc:  denied  { write } for  name="property_service" dev="tmpfs" ino=664 scontext=u:r:untrusted_app:s0:c61,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=1 app=com.vauplay.auto
+01-01 03:40:38.656 I/om.vauplay.auto( 6018): type=1400 audit(0.0:802): avc:  denied  { connectto } for  path="/dev/socket/property_service" scontext=u:r:untrusted_app:s0:c61,c256,c512,c768 tcontext=u:r:init:s0 tclass=unix_stream_socket permissive=1 app=com.vauplay.auto
+01-01 03:40:38.655 E/libnb   ( 6018): get_callbacks native_handle 0xd8b18d05c3630015: 1 libnb:/system/lib64/libhoudini.so
+01-01 03:40:38.655 I/libnb   ( 6018): Found /system/lib64/libhoudini.so version 7
+01-01 03:40:38.665 I/houdini ( 6018): [6018] Houdini now in android app mode
+01-01 03:40:38.665 I/houdini ( 6018): [6018] Intel Bridge Technology for NetEase Mumu only, Copyright(C) Intel Corp. 2012-now.
+01-01 03:40:38.665 I/houdini ( 6018): [6018] Use permitted only under a valid commercial software license agreement - all other rights reserved.
+01-01 03:40:38.665 I/houdini ( 6018): [6018] Initialize library(version: 15.0.0.Netease_com3.0 RELEASE)... successfully.
+01-01 03:40:38.665 W/HP      ( 6018): x_initialize private_dir:/data/user/0/com.vauplay.auto/code_cache instruction_set:arm64 getMethodShorty:0x74db16860700 ret:1
+01-01 03:40:38.669 E/om.vauplay.auto( 6018): Not starting debugger since process cannot load the jdwp agent.
+01-01 03:40:38.671 D/nativeloader( 6018): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+01-01 03:40:38.754 I/om.vauplay.auto( 6018): AssetManager2(0x74db17456c78) locale list changing from [en-US] to [vi]
+01-01 03:40:38.757 D/ApplicationLoaders( 6018): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+01-01 03:40:38.757 D/ApplicationLoaders( 6018): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+01-01 03:40:38.762 D/nativeloader( 6018): Configuring clns-7 for other apk /data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/lib/arm64:/data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.vauplay.auto
+01-01 03:40:39.059 I/om.vauplay.auto( 6018): AssetManager2(0x74db1744fbf8) locale list changing from [] to [vi]
+01-01 03:40:39.077 V/GraphicsEnvironment( 6018): Currently set values for:
+01-01 03:40:39.077 V/GraphicsEnvironment( 6018):   angle_gl_driver_selection_pkgs=[]
+01-01 03:40:39.077 V/GraphicsEnvironment( 6018):   angle_gl_driver_selection_values=[]
+01-01 03:40:39.077 V/GraphicsEnvironment( 6018): com.vauplay.auto is not listed in per-application setting
+01-01 03:40:39.077 V/GraphicsEnvironment( 6018): Neither updatable production driver nor prerelease driver is supported.
+01-01 03:40:39.101 D/ShizukuProvider( 6018): Initialize Sui: false
+01-01 03:40:39.102 I/VauPlayBug( 6018): installed auto bug recorder
+01-01 03:40:39.120 E/libEGL  ( 6018): intercept_property_get () for (persist.graphics.egl)
+01-01 03:40:39.120 I/om.vauplay.auto( 6018): AssetManager2(0x74db174559b8) locale list changing from [] to [vi]
+01-01 03:40:39.158 I/EGL_emulation( 6018): EGL display initialized (version 1.4, rendererVersion=0x3, configs=6)
+01-01 03:40:39.158 D/DesktopModeFlagsUtil( 6018): Toggle override initialized to: OVERRIDE_OFF
+01-01 03:40:39.283 W/HWUI    ( 6018): Unknown dataspace 0
+--------- beginning of system
+01-01 03:40:39.285 D/InsetsController( 6018): Setting requestedVisibleTypes to -12 (was -9)
+01-01 03:40:39.495 I/EGL_emulation( 6018): EGL display initialized (version 1.4, rendererVersion=0x3, configs=6)
+01-01 03:40:39.507 E/HidlServiceManagement( 6018): getService: Potential race detected, descriptor: android.hardware.configstore@1.0::ISurfaceFlingerConfigs instance: default
+01-01 03:40:39.507 W/HWUI    ( 6018): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-01 03:40:39.507 W/HWUI    ( 6018): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 03:40:39.523 E/HidlServiceManagement( 6018): getService: Potential race detected, descriptor: android.hardware.graphics.mapper@2.0::IMapper instance: default
+01-01 03:40:39.525 E/HidlServiceManagement( 6018): getService: Potential race detected, descriptor: android.hardware.graphics.allocator@2.0::IAllocator instance: default
+01-01 03:40:39.526 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:40:39.540 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:40:39.540 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:40:39.768 D/InsetsController( 6018): hide(ime(), fromIme=false)
+01-01 03:40:39.768 I/ImeTracker( 6018): com.vauplay.auto:cfdf1040: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 03:40:39.947 W/InteractionJankMonitor( 6018): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.vauplay.auto
+01-01 03:40:39.970 V/Configuration( 6018): Updating configuration, locales updated from [vi,en_US] to [en_US,vi]
+01-01 03:40:39.973 I/om.vauplay.auto( 6018): AssetManager2(0x74db174608b8) locale list changing from [] to [en-US]
+01-01 03:40:39.974 W/HWUI    ( 6018): Image decoding logging dropped!
+01-01 03:40:39.981 W/HWUI    ( 6018): Image decoding logging dropped!
+01-01 03:40:41.013 I/VauPlayBug( 6018): uploaded bug/vauplay_bug_20270101_033427_204.log HTTP 201
+01-01 03:40:44.886 D/ProfileInstaller( 6018): Installing profile for com.vauplay.auto
+01-01 03:40:56.627 W/om.vauplay.auto( 6018): Cleared Reference was only reachable from finalizer (only reported once)
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:40:56.638 W/System  ( 6018): A resource failed to call close. 
+01-01 03:50:13.738 I/om.vauplay.auto( 6018): AssetManager2(0x74db17456f98) locale list changing from [] to [vi]
+01-01 03:50:17.489 I/om.vauplay.auto( 6018): AssetManager2(0x74db1745e338) locale list changing from [] to [vi]
+01-01 03:50:24.649 W/WindowOnBackDispatcher( 6018): OnBackInvokedCallback is not enabled for the application.
+01-01 03:50:24.649 W/WindowOnBackDispatcher( 6018): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 03:50:24.695 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 03:50:24.706 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 03:50:24.707 D/gralloc_kona( 6018): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 03:50:24.780 D/InsetsController( 6018): hide(ime(), fromIme=false)
+01-01 03:50:24.781 I/ImeTracker( 6018): com.vauplay.auto:9aaea26b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 03:50:26.700 E/InputEventReceiver( 6018): Exception dispatching input event.
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): Exception in MessageQueue callback: handleReceiveCallback
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): java.lang.VerifyError: Verifier rejected class net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object) failed to verify: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object): [0x33] copyRes1 v1<- result0 type=Undefined (declaration of 'net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1' appears in /data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/base.apk!classes4.dex)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at net.prototux.aare.ui.AccountScreensKt.SendLogDialog$lambda$15$0$0(AccountScreens.kt:661)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at net.prototux.aare.ui.AccountScreensKt.$r8$lambda$NZFMGM65AqjuM2wWnZNzP9a0RjM(Unknown Source:0)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at net.prototux.aare.ui.AccountScreensKt$$ExternalSyntheticLambda80.invoke(D8$$SyntheticClass:0)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.foundation.ClickableNode.handleUpEvent(Clickable.kt:950)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.foundation.ClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:884)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:445)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:431)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:285)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:182)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:116)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2869)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2809)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:2630)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:483)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:1981)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.app.Dialog.dispatchTouchEvent(Dialog.java:937)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:441)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.View.dispatchPointerEvent(View.java:16904)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:8122)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7881)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7259)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7448)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7505)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10438)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10389)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10357)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10580)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:295)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.os.MessageQueue.next(MessageQueue.java:387)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.os.Looper.loopOnce(Looper.java:189)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.os.Looper.loop(Looper.java:317)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at android.app.ActivityThread.main(ActivityThread.java:8971)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:597)
+01-01 03:50:26.700 E/MessageQueue-JNI( 6018): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:919)
+01-01 03:50:26.700 D/AndroidRuntime( 6018): Shutting down VM
+--------- beginning of crash
+01-01 03:50:26.700 E/AndroidRuntime( 6018): FATAL EXCEPTION: main
+01-01 03:50:26.700 E/AndroidRuntime( 6018): Process: com.vauplay.auto, PID: 6018
+01-01 03:50:26.700 E/AndroidRuntime( 6018): java.lang.VerifyError: Verifier rejected class net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object) failed to verify: java.lang.Object net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1.invokeSuspend(java.lang.Object): [0x33] copyRes1 v1<- result0 type=Undefined (declaration of 'net.prototux.aare.ui.AccountScreensKt$SendLogDialog$1$1$1$1' appears in /data/app/~~EZZ9U2sxj7ax7kdntcegyQ==/com.vauplay.auto-c0gxTmFubgmRyN0e1Ox_lw==/base.apk!classes4.dex)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at net.prototux.aare.ui.AccountScreensKt.SendLogDialog$lambda$15$0$0(AccountScreens.kt:661)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at net.prototux.aare.ui.AccountScreensKt.$r8$lambda$NZFMGM65AqjuM2wWnZNzP9a0RjM(Unknown Source:0)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at net.prototux.aare.ui.AccountScreensKt$$ExternalSyntheticLambda80.invoke(D8$$SyntheticClass:0)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.foundation.ClickableNode.handleUpEvent(Clickable.kt:950)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.foundation.ClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:884)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:445)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:431)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:285)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:182)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:116)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2869)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:2809)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:2630)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3144)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:483)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:1981)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.app.Dialog.dispatchTouchEvent(Dialog.java:937)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:441)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.View.dispatchPointerEvent(View.java:16904)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:8122)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7881)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7259)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7448)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:7505)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7316)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7282)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:7290)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7263)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:10438)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:10389)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:10357)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:10580)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:295)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.os.MessageQueue.next(MessageQueue.java:387)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.os.Looper.loopOnce(Looper.java:189)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.os.Looper.loop(Looper.java:317)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at android.app.ActivityThread.main(ActivityThread.java:8971)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:597)
+01-01 03:50:26.700 E/AndroidRuntime( 6018): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:919)
+
