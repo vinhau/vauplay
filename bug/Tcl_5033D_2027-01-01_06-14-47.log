@@ -1,0 +1,78 @@
+=== VauPlay Auto Bug Report ===
+time=2027-01-01 06:14:47 +0000
+kind=MANUAL_REPORT
+app=com.vauplay.auto v1.6.6 (10606)
+device=Tcl 5033D (Android 15 / API 35)
+thread=main
+
+--- LOGCAT TAIL ---
+--------- beginning of main
+01-01 03:54:38.553 I/om.vauplay.auto( 6540): Using CollectorTypeCMC GC.
+01-01 03:54:38.554 W/om.vauplay.auto( 6540): Unexpected CPU variant for x86: x86_64.
+01-01 03:54:38.554 W/om.vauplay.auto( 6540): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+01-01 03:54:38.554 V/libnb   ( 6540): enter native_bridge2_initialize /data/user/0/com.vauplay.auto/code_cache arm64
+01-01 03:54:38.555 E/libnb   ( 6540): The translator implementation library has not been set.
+01-01 03:54:38.564 I/om.vauplay.auto( 6540): type=1400 audit(0.0:850): avc:  denied  { execmod } for  path="/system/lib64/libhoudini.so" dev="sda6" ino=2826 scontext=u:r:untrusted_app:s0:c61,c256,c512,c768 tcontext=u:object_r:system_lib_file:s0 tclass=file permissive=1 app=com.vauplay.auto
+01-01 03:54:38.575 E/libnb   ( 6540): get_callbacks native_handle 0x57f03fa1e264694d: 1 libnb:/system/lib64/libhoudini.so
+01-01 03:54:38.576 I/libnb   ( 6540): Found /system/lib64/libhoudini.so version 7
+01-01 03:54:38.588 I/houdini ( 6540): [6540] Houdini now in android app mode
+01-01 03:54:38.588 I/houdini ( 6540): [6540] Intel Bridge Technology for NetEase Mumu only, Copyright(C) Intel Corp. 2012-now.
+01-01 03:54:38.588 I/houdini ( 6540): [6540] Use permitted only under a valid commercial software license agreement - all other rights reserved.
+01-01 03:54:38.588 I/houdini ( 6540): [6540] Initialize library(version: 15.0.0.Netease_com3.0 RELEASE)... successfully.
+01-01 03:54:38.588 W/HP      ( 6540): x_initialize private_dir:/data/user/0/com.vauplay.auto/code_cache instruction_set:arm64 getMethodShorty:0x74db16860700 ret:1
+01-01 03:54:38.589 E/om.vauplay.auto( 6540): Not starting debugger since process cannot load the jdwp agent.
+01-01 03:54:38.591 D/nativeloader( 6540): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+01-01 03:54:38.626 I/om.vauplay.auto( 6540): AssetManager2(0x74db17456c78) locale list changing from [en-US] to [vi]
+01-01 03:54:38.627 D/ApplicationLoaders( 6540): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+01-01 03:54:38.627 D/ApplicationLoaders( 6540): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+01-01 03:54:38.630 D/nativeloader( 6540): Configuring clns-7 for other apk /data/app/~~vTt_0zt9P_TFuyEMeP2T4g==/com.vauplay.auto-nXq9djZopD5FHnBb1GB4nw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vTt_0zt9P_TFuyEMeP2T4g==/com.vauplay.auto-nXq9djZopD5FHnBb1GB4nw==/lib/arm64:/data/app/~~vTt_0zt9P_TFuyEMeP2T4g==/com.vauplay.auto-nXq9djZopD5FHnBb1GB4nw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.vauplay.auto
+01-01 03:54:38.632 I/om.vauplay.auto( 6540): AssetManager2(0x74db1745ae18) locale list changing from [] to [vi]
+01-01 03:54:38.634 V/GraphicsEnvironment( 6540): Currently set values for:
+01-01 03:54:38.634 V/GraphicsEnvironment( 6540):   angle_gl_driver_selection_pkgs=[]
+01-01 03:54:38.634 V/GraphicsEnvironment( 6540):   angle_gl_driver_selection_values=[]
+01-01 03:54:38.634 V/GraphicsEnvironment( 6540): com.vauplay.auto is not listed in per-application setting
+01-01 03:54:38.634 V/GraphicsEnvironment( 6540): Neither updatable production driver nor prerelease driver is supported.
+01-01 03:54:38.645 D/ShizukuProvider( 6540): Initialize Sui: false
+01-01 03:54:38.646 I/VauPlayBug( 6540): installed auto bug recorder
+01-01 03:54:38.660 E/libEGL  ( 6540): intercept_property_get () for (persist.graphics.egl)
+01-01 03:54:38.662 I/om.vauplay.auto( 6540): AssetManager2(0x74db17453a78) locale list changing from [] to [vi]
+01-01 03:54:38.681 I/EGL_emulation( 6540): EGL display initialized (version 1.4, rendererVersion=0x3, configs=6)
+01-01 03:54:38.700 D/DesktopModeFlagsUtil( 6540): Toggle override initialized to: OVERRIDE_OFF
+01-01 03:54:38.732 W/HWUI    ( 6540): Unknown dataspace 0
+--------- beginning of system
+01-01 03:54:38.734 D/InsetsController( 6540): Setting requestedVisibleTypes to -12 (was -9)
+01-01 03:54:38.906 I/EGL_emulation( 6540): EGL display initialized (version 1.4, rendererVersion=0x3, configs=6)
+01-01 03:54:38.939 E/HidlServiceManagement( 6540): getService: Potential race detected, descriptor: android.hardware.configstore@1.0::ISurfaceFlingerConfigs instance: default
+01-01 03:54:38.939 W/HWUI    ( 6540): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-01 03:54:38.939 W/HWUI    ( 6540): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 03:54:38.961 E/HidlServiceManagement( 6540): getService: Potential race detected, descriptor: android.hardware.graphics.mapper@2.0::IMapper instance: default
+01-01 03:54:38.962 E/HidlServiceManagement( 6540): getService: Potential race detected, descriptor: android.hardware.graphics.allocator@2.0::IAllocator instance: default
+01-01 03:54:38.963 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:54:38.976 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:54:38.976 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 2076672
+01-01 03:54:39.240 D/InsetsController( 6540): hide(ime(), fromIme=false)
+01-01 03:54:39.240 I/ImeTracker( 6540): com.vauplay.auto:36c44845: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 03:54:39.415 W/InteractionJankMonitor( 6540): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.vauplay.auto
+01-01 03:54:39.453 V/Configuration( 6540): Updating configuration, locales updated from [vi,en_US] to [en_US,vi]
+01-01 03:54:39.453 I/om.vauplay.auto( 6540): AssetManager2(0x74db1745efb8) locale list changing from [] to [en-US]
+01-01 03:54:39.454 W/HWUI    ( 6540): Image decoding logging dropped!
+01-01 03:54:39.455 W/HWUI    ( 6540): Image decoding logging dropped!
+01-01 03:54:44.217 D/ProfileInstaller( 6540): Installing profile for com.vauplay.auto
+01-01 03:54:56.595 W/om.vauplay.auto( 6540): Cleared Reference was only reachable from finalizer (only reported once)
+01-01 03:54:56.606 W/System  ( 6540): A resource failed to call close. 
+01-01 03:54:56.606 W/System  ( 6540): A resource failed to call close. 
+01-01 03:54:56.607 W/System  ( 6540): A resource failed to call close. 
+01-01 03:54:56.607 W/System  ( 6540): A resource failed to call close. 
+01-01 03:54:56.607 W/System  ( 6540): A resource failed to call close. 
+01-01 03:54:56.607 W/System  ( 6540): A resource failed to call close. 
+01-01 06:14:35.423 I/om.vauplay.auto( 6540): AssetManager2(0x74db17458898) locale list changing from [] to [vi]
+01-01 06:14:37.011 W/om.vauplay.auto( 6540): Reducing the number of considered missed Gc histogram windows from 838 to 100
+01-01 06:14:39.722 I/om.vauplay.auto( 6540): AssetManager2(0x74db17460598) locale list changing from [] to [vi]
+01-01 06:14:44.673 W/WindowOnBackDispatcher( 6540): OnBackInvokedCallback is not enabled for the application.
+01-01 06:14:44.673 W/WindowOnBackDispatcher( 6540): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 06:14:44.758 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 06:14:44.772 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 06:14:44.773 D/gralloc_kona( 6540): gralloc_alloc: Creating ashmem region of size 1056768
+01-01 06:14:44.848 D/InsetsController( 6540): hide(ime(), fromIme=false)
+01-01 06:14:44.848 I/ImeTracker( 6540): com.vauplay.auto:e3f1d290: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+
