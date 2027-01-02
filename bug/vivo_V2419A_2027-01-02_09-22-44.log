@@ -1,0 +1,35 @@
+=== VauPlay Auto Bug Report ===
+time=2027-01-02 09:22:44 +0700
+kind=MANUAL_REPORT: waze ko mo
+app=com.vauplay.auto v1.7.4 (10704)
+device=vivo V2419A (Android 15 / API 35)
+thread=main
+
+--- LOGCAT TAIL ---
+--------- beginning of main
+01-02 09:22:34.166 D/BLASTBufferQueue( 4673): [VRI[MainActivity]#1](f:0,a:0) update width=1260 height=1191 format=-2 mTransformHint=0
+01-02 09:22:34.176 D/BLASTBufferQueue( 4673): [VRI[MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1260x1191 mFrameNumber=1 applyTransaction=true mTimestamp=122207565301129(auto) mPendingTransactions.size=0 graphicBufferId=20070382174214 transform=0
+01-02 09:22:34.197 I/WazeBridge( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:34.197 I/Aare    ( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:34.215 V/ImeFocusController( 4673): onWindowFocus: com.android.internal.policy.DecorView{9ff4f3c V.E...... R....... 0,0-1050,981}[MainActivity] softInputMode=STATE_UNSPECIFIED|ADJUST_PAN
+01-02 09:22:35.273 D/InsetsController( 4673): show(ime(), fromIme=false)
+01-02 09:22:35.274 I/ImeTracker( 4673): com.vauplay.auto:46404430: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-02 09:22:35.283 I/AssistStructure( 4673): Flattened final assist data: 868 bytes, containing 2 windows, 6 views
+01-02 09:22:35.288 I/ImeTracker( 4673): com.vauplay.auto:855e544a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 09:22:35.345 D/InsetsController( 4673): show(ime(), fromIme=true)
+01-02 09:22:35.346 D/InsetsController( 4673): show(ime(), fromIme=true)
+01-02 09:22:35.346 I/ImeTracker( 4673): com.vauplay.auto:855e544a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 09:22:35.356 E/ANDR-VIVO-PERF( 4673): V1_0::IVPerf::tryGetService failed!
+01-02 09:22:35.356 E/ANDR-VIVO-PERF( 4673): error no aidl or hidl 
+01-02 09:22:35.357 E/ANDR-VIVO-PERF( 4673): V1_0::IVPerf::tryGetService failed!
+01-02 09:22:35.357 E/ANDR-VIVO-PERF( 4673): error no aidl or hidl 
+01-02 09:22:35.653 I/ImeTracker( 4673): com.vauplay.auto:46404430: onShown
+01-02 09:22:36.699 I/WazeBridge( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:36.699 I/Aare    ( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:39.201 I/WazeBridge( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:39.201 I/Aare    ( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:41.702 I/WazeBridge( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:41.702 I/Aare    ( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:44.204 I/WazeBridge( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+01-02 09:22:44.204 I/Aare    ( 4673): [WazeBridge] snapshot speed=0 limit=null street=null nav=false turn=0 tdist=-1 next= eta= min=-1 rem=-1
+
